@@ -1,71 +1,69 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { CupDock } from "@/components/ui/CupDock";
+import { useMemo } from "react";
 import { ThemeCrossfadeImage } from "@/components/ui/ThemeCrossfadeImage";
+import { GALLERY_ITEMS } from "@/data/gallery";
 import { CAFE_INFO } from "@/data/info";
-import { THEME_TRANSITION } from "@/lib/motion";
-
-const ROOF_CLOSED_CLIP = "polygon(50% 82%, 50% 82%, 50% 82%, 50% 82%, 50% 82%)";
-const ROOF_OPEN_CLIP = "polygon(0% 0%, 100% 0%, 100% 100%, 50% 100%, 0% 100%)";
+import { getOpeningStatusWita } from "@/lib/time";
 
 export function Ambience() {
-    const shouldReduceMotion = useReducedMotion();
+    const status = useMemo(() => getOpeningStatusWita(CAFE_INFO.schedule), []);
+    const secondaryPhoto = GALLERY_ITEMS[0];
 
     return (
         <section
             id="suasana"
-            className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 md:px-10 md:py-24"
+            className="section-block relative z-0 min-h-[85svh] w-full scroll-mt-16 bg-[var(--sec-ambience-bg)] px-4 py-24 text-[var(--sec-ambience-text)] md:px-10 md:py-32"
         >
-            <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
-                <div className="lg:col-span-7">
-                    <motion.div
-                        initial={
-                            shouldReduceMotion
-                                ? false
-                                : { clipPath: ROOF_CLOSED_CLIP, opacity: 0.7 }
-                        }
-                        whileInView={{ clipPath: ROOF_OPEN_CLIP, opacity: 1 }}
-                        viewport={{ once: true, amount: 0.25 }}
-                        transition={THEME_TRANSITION}
-                        className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px]"
-                    >
-                        <ThemeCrossfadeImage
-                            daySrc={CAFE_INFO.ambiencePhoto.daySrc}
-                            nightSrc={CAFE_INFO.ambiencePhoto.nightSrc}
-                            alt={CAFE_INFO.ambiencePhoto.alt}
-                            sizes="(max-width: 1024px) 100vw, 58vw"
-                            className="h-full w-full"
+            <div className="relative z-20 mx-auto max-w-7xl">
+                {/* Right-aligned editorial block with >= 48px clearance (md:pl-12) from left cup */}
+                <div className="md:ml-auto md:w-[50%] md:pl-12">
+                    <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-eyebrow)] tabular-nums md:text-[12px]">
+                        <span
+                            aria-hidden="true"
+                            className="h-2 w-2 rounded-full"
+                            style={{
+                                backgroundColor: status.isOpen
+                                    ? "var(--status-open)"
+                                    : "var(--status-closed)",
+                            }}
                         />
-                    </motion.div>
-                    {CAFE_INFO.ambiencePhoto.isExample ? (
-                        <p className="mt-2.5 text-sm text-[var(--text-secondary)]">
-                            Contoh foto suasana siang dan malam — akan diganti foto asli kedai.
-                        </p>
-                    ) : null}
-                </div>
-
-                <div className="space-y-6 lg:col-span-5">
-                    <div>
-                        <CupDock className="mb-4 w-36 md:w-60" />
-                        <h2 className="font-display text-[30px] leading-[1.15] text-[var(--text-primary)] md:text-[44px]">
-                            Suasana di bawah atap
-                        </h2>
+                        <span suppressHydrationWarning>{status.label} · WITA</span>
                     </div>
 
-                    {CAFE_INFO.ambienceHighlights.map((item) => (
-                        <div
-                            key={item.id}
-                            className="border-b border-[var(--border-subtle)] pb-5 last:border-b-0 last:pb-0"
-                        >
-                            <h3 className="text-[18px] leading-[1.35] font-semibold text-[var(--text-primary)] md:text-[20px]">
-                                {item.title}
-                            </h3>
-                            <p className="mt-1.5 max-w-[65ch] text-base leading-[1.6] text-[var(--text-secondary)]">
-                                {item.description}
-                            </p>
+                    <h2 className="mt-4 font-display text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[1.05] font-semibold tracking-[-0.025em]">
+                        Dua wajah dalam satu atap.
+                    </h2>
+
+                    <p className="mt-4 max-w-[46ch] text-[15px] leading-[1.6] text-[var(--text-secondary)] md:text-[16px]">
+                        Pencahayaan alami yang lega di siang hari berganti temaram lampu
+                        teras saat senja turun di Samarinda.
+                    </p>
+
+                    {/* 1-2 Inset ThemeCrossfadeImage Cards */}
+                    <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-12">
+                        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[var(--border-hairline)] sm:col-span-8">
+                            <ThemeCrossfadeImage
+                                daySrc={CAFE_INFO.ambiencePhoto.daySrc}
+                                nightSrc={CAFE_INFO.ambiencePhoto.nightSrc}
+                                alt={CAFE_INFO.ambiencePhoto.alt}
+                                sizes="(max-width: 768px) 100vw, 38vw"
+                                className="h-full w-full"
+                            />
                         </div>
-                    ))}
+
+                        {secondaryPhoto ? (
+                            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[var(--border-hairline)] sm:col-span-4 sm:aspect-auto">
+                                <ThemeCrossfadeImage
+                                    daySrc={secondaryPhoto.daySrc}
+                                    nightSrc={secondaryPhoto.nightSrc}
+                                    alt={secondaryPhoto.alt}
+                                    sizes="(max-width: 768px) 100vw, 18vw"
+                                    className="h-full w-full"
+                                />
+                            </div>
+                        ) : null}
+                    </div>
                 </div>
             </div>
         </section>

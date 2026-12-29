@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Plus_Jakarta_Sans, Young_Serif } from "next/font/google";
+import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import "./globals.css";
 
-const youngSerif = Young_Serif({
+const playfairDisplay = Playfair_Display({
     subsets: ["latin"],
-    weight: "400",
-    variable: "--font-young-serif",
+    weight: ["600", "700"],
+    style: ["normal", "italic"],
+    variable: "--font-playfair",
     display: "swap",
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
     subsets: ["latin"],
-    weight: ["400", "600"],
+    weight: ["400", "500", "600", "700"],
     variable: "--font-jakarta",
     display: "swap",
 });
@@ -37,12 +38,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
             lang="id"
             data-theme="day"
             suppressHydrationWarning
-            className={`${youngSerif.variable} ${plusJakartaSans.variable}`}
+            className={`${playfairDisplay.variable} ${plusJakartaSans.variable}`}
         >
             <head>
                 <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
             </head>
-            <body className="min-h-screen antialiased selection:bg-[var(--accent)] selection:text-[var(--on-accent)]">
+            <body className="min-h-screen antialiased selection:bg-[var(--sec-hero-accent)] selection:text-[var(--sec-hero-on-accent)]">
                 <MotionProvider>
                     <ThemeProvider>{children}</ThemeProvider>
                 </MotionProvider>

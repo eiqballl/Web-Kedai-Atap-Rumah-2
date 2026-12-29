@@ -2,38 +2,79 @@
 
 :root,
 [data-theme="day"] {
-    --bg-base: #EDF1F0;
-    --bg-surface: #FFFFFF;
-    --text-primary: #17262E;
-    --text-secondary: #47575F;
-    --accent: #9E3B28;
-    --on-accent: #FFFFFF;
-    --border-control: #6F7F85;
-    --border-subtle: #D3DCDC;
+    --sec-hero-bg: #C85A32;
+    --sec-hero-text: #FBF6EE;
+    --sec-hero-accent: #1C1613;
+    --sec-hero-on-accent: #FBF6EE;
+
+    --sec-ambience-bg: #1F3A2E;
+    --sec-ambience-text: #F2ECE1;
+    --sec-ambience-accent: #D8A86E;
+    --sec-ambience-on-accent: #1F3A2E;
+
+    --sec-menu-bg: #EFE7DA;
+    --sec-menu-text: #1B1714;
+    --sec-menu-accent: #C85A32;
+    --sec-menu-on-accent: #FBF6EE;
+
+    --sec-gallery-bg: #243442;
+    --sec-gallery-text: #F4EFE6;
+    --sec-gallery-accent: #E09F5A;
+    --sec-gallery-on-accent: #141B22;
+
+    --sec-visit-bg: #C85A32;
+    --sec-visit-text: #FBF6EE;
+    --sec-visit-accent: #1C1613;
+    --sec-visit-on-accent: #FBF6EE;
+
+    /* Semantic Tokens */
+    --text-primary: currentColor;
+    --text-secondary: color-mix(in srgb, currentColor 74%, transparent);
+    --text-eyebrow: color-mix(in srgb, currentColor 64%, transparent);
+    --border-hairline: color-mix(in srgb, currentColor 16%, transparent);
+    --accent-action: var(--sec-hero-accent);
+    --status-open: #86D9A0;
+    --status-closed: #F5A398;
 }
 
 [data-theme="night"] {
-    --bg-base: #152534;
-    --bg-surface: #1E3245;
-    --text-primary: #EDF2F4;
-    --text-secondary: #AFC0CB;
-    --accent: #F2B84B;
-    --on-accent: #152534;
-    --border-control: #6E879A;
-    --border-subtle: #2C4357;
+    --sec-hero-bg: #18120F;
+    --sec-hero-text: #F4ECE2;
+    --sec-hero-accent: #E09F5A;
+    --sec-hero-on-accent: #18120F;
+
+    --sec-ambience-bg: #111E18;
+    --sec-ambience-text: #EDE5D8;
+    --sec-ambience-accent: #C99A5B;
+    --sec-ambience-on-accent: #111E18;
+
+    --sec-menu-bg: #211B18;
+    --sec-menu-text: #F2EAE0;
+    --sec-menu-accent: #E09F5A;
+    --sec-menu-on-accent: #18120F;
+
+    --sec-gallery-bg: #141B22;
+    --sec-gallery-text: #EDE6DB;
+    --sec-gallery-accent: #D99B52;
+    --sec-gallery-on-accent: #141B22;
+
+    --sec-visit-bg: #18120F;
+    --sec-visit-text: #F4ECE2;
+    --sec-visit-accent: #E09F5A;
+    --sec-visit-on-accent: #18120F;
+
+    /* Semantic Tokens */
+    --text-primary: currentColor;
+    --text-secondary: color-mix(in srgb, currentColor 74%, transparent);
+    --text-eyebrow: color-mix(in srgb, currentColor 64%, transparent);
+    --border-hairline: color-mix(in srgb, currentColor 16%, transparent);
+    --accent-action: var(--sec-hero-accent);
+    --status-open: #6CC48A;
+    --status-closed: #E57A6B;
 }
 
 @theme inline {
-    --color-base: var(--bg-base);
-    --color-bg-base: var(--bg-base);
-    --color-bg-surface: var(--bg-surface);
-    --color-text-primary: var(--text-primary);
-    --color-text-secondary: var(--text-secondary);
-    --color-accent: var(--accent);
-    --color-on-accent: var(--on-accent);
-    --color-border-control: var(--border-control);
-    --color-border-subtle: var(--border-subtle);
-    --font-display: var(--font-young-serif), Georgia, serif;
+    --font-display: var(--font-playfair), Georgia, serif;
     --font-sans: var(--font-jakarta), system-ui, sans-serif;
 }
 
@@ -42,8 +83,8 @@ html {
 }
 
 body {
-    background-color: var(--bg-base);
-    color: var(--text-primary);
+    background-color: var(--sec-hero-bg);
+    color: var(--sec-hero-text);
     font-family: var(--font-jakarta), system-ui, sans-serif;
     font-size: 16px;
     line-height: 1.6;
@@ -53,14 +94,23 @@ body {
     overflow-x: hidden;
 }
 
-@media (min-width: 768px) {
-    body {
-        font-size: 17px;
-    }
+.section-block {
+    transition:
+        background-color 600ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .pb-safe {
     padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes marquee {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(-100%, 0, 0);
+    }
 }
 
 ::view-transition-old(root),
@@ -88,8 +138,8 @@ body {
 .theme-layer-day,
 .theme-layer-night {
     transition:
-        opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="day"] .theme-layer-day,
@@ -110,6 +160,7 @@ body {
     }
 
     body,
+    .section-block,
     .theme-layer-day,
     .theme-layer-night {
         transition: none;

@@ -12,16 +12,16 @@ export default function HomePage() {
     return (
         <>
             <Navbar />
+            <CupStage />
             <main className="relative">
                 <Hero />
-                <MenuSection />
                 <Ambience />
+                <MenuSection />
                 <Gallery />
                 <Visit />
             </main>
             <Footer />
             <MobileBar />
-            <CupStage />
         </>
     );
 }

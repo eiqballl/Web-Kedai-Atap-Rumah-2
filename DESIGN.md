@@ -1,101 +1,71 @@
-# DESIGN.md — Kedai Atap Rumah 2
+# DESIGN.md — Kedai Atap Rumah 2 (Bolo-Style Campaign & Scroll Choreography)
 
-## 1. Arah Visual
-**Di bawah atap, dari siang sampai lampu menyala.** Rujukannya benda yang dekat dengan nama kedai dan kotanya: atap seng bercat merah, langit mendung Samarinda, biru senja, dan lampu kuning teras.
+## 1. Filosofi Visual
+* **Campaign Editorial (Bolo-Style):** Setiap *section* terasa seperti poster kampanye brand modern dengan satu blok warna solid layar penuh (*full-bleed color blocking*), bukan halaman satu warna berisi tumpukan kartu generik.
+* **One Persistent Hero Object:** Satu objek visual gelas kopi (`CupStage.tsx`) selalu hadir (*sticky/fixed*) dari *Hero* hingga *Visit/CTA*, berpindah posisi, skala, dan rotasi mengikuti progres *scroll*.
+* **Depth Layering:** Tipografi display raksasa diletakkan **di belakang** objek kopi agar menciptakan kedalaman ruang yang dramatis.
+* **Minimal Text, High Impact:** Pangkas teks panjang di semua *section*. Maksimal 1 headline pendek, 1 kalimat penjelas, dan 1–2 kartu *inset* kecil (angka/badge/foto).
+* **Dual Theme Cohesive (Day / Night):** Mode Siang dan Mode Malam mengubah seluruh palet *color blocking* secara selaras sekaligus melakukan *crossfade* foto kafe (`ThemeCrossfadeImage.tsx`) dari siang ke malam.
 
-* **Siang:** terang, sejuk, foto jadi pusat perhatian.
-* **Malam:** biru senja dengan cahaya lampu hangat.
-* **Satu elemen khas:** tepi bawah foto *Hero* dipotong mengikuti kemiringan atap pelana yang landai. Garis ini hanya muncul di *Hero* (dan sebagai logo kecil), tidak diulang di tiap *section*.
+## 2. Token Warna — Full-Bleed Color Blocking
 
-Keberanian visual ada di foto, garis atap, dan pergantian siang/malam. Sisanya tenang.
+Setiap *section* menggunakan token latar dan teksnya sendiri lewat CSS Variables di `src/app/globals.css`.
 
-## 2. Token Warna
+### Mode Siang (`[data-theme="day"]` — Default)
+| Section | Background Variable | Kode Hex | Teks Utama | Aksen / Inset |
+| :--- | :--- | :--- | :--- | :--- |
+| **Hero** | `--sec-hero-bg` | `#C85A32` (Terakota Hangat) | `#FBF6EE` | `#1C1613` |
+| **Ambience** | `--sec-ambience-bg` | `#1F3A2E` (Forest / Matcha Tua) | `#F2ECE1` | `#D8A86E` |
+| **Menu** | `--sec-menu-bg` | `#EFE7DA` (Krem Hangat) | `#1B1714` | `#C85A32` |
+| **Gallery** | `--sec-gallery-bg` | `#243442` (Slate Biru Tua) | `#F4EFE6` | `#E09F5A` |
+| **Visit / CTA** | `--sec-visit-bg` | `#C85A32` (Kembali ke Hero) | `#FBF6EE` | `#1C1613` |
 
-| Peran | Variabel | Siang (default) | Malam |
-| :--- | :--- | :--- | :--- |
-| Latar halaman | `--bg-base` | `#EDF1F0` | `#152534` |
-| Permukaan (modal, bar) | `--bg-surface` | `#FFFFFF` | `#1E3245` |
-| Teks utama | `--text-primary` | `#17262E` | `#EDF2F4` |
-| Teks sekunder | `--text-secondary` | `#47575F` | `#AFC0CB` |
-| Aksen (CTA, tab aktif) | `--accent` | `#9E3B28` | `#F2B84B` |
-| Teks di atas aksen | `--on-accent` | `#FFFFFF` | `#152534` |
-| Batas kontrol | `--border-control` | `#6F7F85` | `#6E879A` |
-| Garis hias | `--border-subtle` | `#D3DCDC` | `#2C4357` |
+### Mode Malam (`[data-theme="night"]`)
+| Section | Background Variable | Kode Hex | Teks Utama | Aksen / Inset |
+| :--- | :--- | :--- | :--- | :--- |
+| **Hero** | `--sec-hero-bg` | `#18120F` (Espresso Pekat) | `#F4ECE2` | `#E09F5A` |
+| **Ambience** | `--sec-ambience-bg` | `#111E18` (Night Pine) | `#EDE5D8` | `#C99A5B` |
+| **Menu** | `--sec-menu-bg` | `#211B18` (Dark Roast) | `#F2EAE0` | `#E09F5A` |
+| **Gallery** | `--sec-gallery-bg` | `#141B22` (Midnight Slate) | `#EDE6DB` | `#D99B52` |
+| **Visit / CTA** | `--sec-visit-bg` | `#18120F` (Kembali ke Hero) | `#F4ECE2` | `#E09F5A` |
 
-Kontras teks dan aksen terhadap latar minimal 5,9:1; batas kontrol minimal 3:1. `--border-subtle` hanya untuk hiasan.
+### Aturan Kontras & Surface
+* **Dilarang** menggunakan hitam murni (`#000000`), putih murni (`#FFFFFF`), atau *drop shadow* hitam pekat.
+* Gunakan batas tipis `1px` dengan opasitas rendah (`currentColor` di `12%–18%`) untuk memisahkan baris menu atau tombol *inset*.
 
-## 3. Tipografi (`next/font/google`)
-* **Judul:** `Young Serif` 400. Berbadan tebal dan hangat, seperti huruf papan nama. Tanpa *italic* atau *bold* buatan.
-* **Isi & UI:** `Plus Jakarta Sans` 400, 600. Harga memakai `tabular-nums`.
+## 3. Pairing Tipografi
+Load lewat `next/font/google` di `src/app/layout.tsx`:
+* **Display / Giant Background Title:** `Playfair Display` (Weights: `600`, `700`; *tight tracking* `-0.04em`, *line-height* `0.9`–`0.95`).
+* **Body, Harga & UI:** `Plus Jakarta Sans` (Weights: `400`, `500`, `600`, `700`; wajib `tabular-nums` untuk harga dan jam buka).
 
-| Gaya | Mobile / Desktop | Line-height |
-| :--- | :--- | :--- |
-| Display | 40 / 72px | 1.05 |
-| H2 | 30 / 44px | 1.15 |
-| Nama menu | 18 / 20px | 1.35 |
-| Isi | 16 / 17px | 1.6 |
-| Keterangan | 14px | 1.5 |
+### Skala Utama
+* **Hero Giant Text (di belakang gelas):** `clamp(4.5rem, 15vw, 13rem)`
+* **Section Headline (H2):** `clamp(2.5rem, 6vw, 5rem)`
+* **Body / Copy Pendek:** `15px–17px` (maksimal `42ch` agar enak dibaca di sisi samping gelas)
+* **Badge / Inset Metric (mis. jam buka, signature):** `uppercase`, `tracking-[0.12em]`, `11px–12px`
 
-Panjang baris maksimal 65 karakter. Teks rata kiri. Huruf kalimat biasa, bukan kapital semua.
+## 4. Koreografi Persistent Object (`CupStage.tsx` & `CupDock.tsx`)
+Objek gelas kopi berada di layer `fixed` (`pointer-events-none`) dengan `z-index` **di atas** teks raksasa Hero namun **di bawah** tombol interaktif/modal/navbar.
 
-## 4. Tata Letak
+| Section | Posisi Horizontal (Desktop) | Skala | Rotasi / Sudut | Ruang Konten |
+| :--- | :--- | :--- | :--- | :--- |
+| **Hero** | **Tengah** (`0%`) | `1.0` | `0°` (Tegak di depan teks *"ATAP RUMAH 2"*) | Teks raksasa di belakang, subtitle + CTA di kiri bawah |
+| **Ambience** | **Kiri** (`-26%`) | `0.86` | `-8°` (Miring halus ke kanan) | Teks editorial + 1–2 kartu foto *inset* di **kanan** |
+| **Menu** | **Kanan** (`+26%`) | `0.82` | `+7°` (Miring halus ke kiri) | Filter kategori + daftar menu tipis di **kiri** |
+| **Gallery** | **Kiri** (`-28%`) | `0.78` | `-5°` | Galeri horizontal & *marquee* tipis di **kanan/bawah** |
+| **Visit / CTA** | **Tengah** (`0%`) | `0.95` | `0°` | Headline penutup, badge jam buka & tombol Maps/WA |
 
-```text
-HERO                          MENU (desktop)
-┌──────────────────────┐      ┌─────────┬──────────────────────┐
-│ logo      nav  Siang │      │ Coffee  │ Nama ......... Harga │
-│      FOTO KEDAI      │      │ Non-Cof │ deskripsi singkat    │
-│  ___/‾‾‾‾‾‾‾‾‾\___   │      │ Heavy   │ Nama ......... Harga │
-│ Kedai Atap Rumah 2   │      │ Snacks  │ deskripsi singkat    │
-│ Buka, tutup 23.00    │      └─────────┴──────────────────────┘
-│ [Lihat menu] [Arah]  │      Mobile: kategori jadi bar sticky di atas
-└──────────────────────┘
-```
+* **Perilaku Mobile (`< 768px`):** Perkecil skala objek (`0.55–0.65`), kurangi pergeseran horizontal ke tengah-atas atau belakang *section* dengan opasitas sedikit diturunkan agar tidak menutupi teks menu dan tetap nyaman dibaca di layar `375px`.
 
-* **Container:** `max-w-6xl mx-auto px-5 md:px-10`.
-* **Jarak antar-section:** `py-16 md:py-24`. Konten berikutnya harus sedikit terlihat di layar pertama.
-* **Menu:** daftar, bukan kisi kartu. Foto kecil hanya jika setiap item dalam kategori itu punya foto asli.
-* **Suasana:** satu foto besar dengan 2–3 keterangan di sampingnya, bukan bento penuh kotak kecil.
-* **Radius menurut fungsi:** foto `4px`, modal `16px`, tombol `999px`.
-* **Kedalaman:** tanpa bayangan pada konten; bayangan hanya untuk modal dan bar tetap.
+## 5. Aturan Komponen Anti-Generik
+* **Navbar (`Navbar.tsx`):** Transparan penuh di atas Hero tanpa kotak background tebal; berisi logo teks tipis, link navigasi ringkas, dan `ThemeToggle.tsx`.
+* **Menu (`MenuSection.tsx`):** Gunakan format **baris editorial tipis** (dipisah garis halus bawah `1px`, bukan kotak kartu tebal berjejer). Tampilkan hanya nama menu, 3–4 kata *flavor notes*, dan harga sejajar (`tabular-nums`). Tab filter aktif memakai indikator `layoutId`.
+* **Ambience (`Ambience.tsx`):** Maksimal 1–2 foto *inset* dengan `ThemeCrossfadeImage.tsx` (`rounded-2xl`, rasio kontras tinggi) dan teks super singkat.
+* **Gallery (`Gallery.tsx`):** Deretan foto bergerak menyamping mulus saat di-*scroll* tanpa mengunci *scroll* vertikal di *mobile* + satu *marquee* tipis.
+* **Visit & Footer:** Headline besar singkat (*"Mampir hari ini."*), badge jam operasional Samarinda, dan tombol CTA Maps/WhatsApp bergaya *pill* tegas.
 
-## 5. Gerak
-Gerak dipakai untuk menunjukkan perubahan, bukan menghias.
-
-| Momen | Perilaku | Durasi |
-| :--- | :--- | :--- |
-| Pembuka Hero | Foto zoom `1.06` → `1`, judul muncul per baris, disusul tombol | ≤ 1,2 detik |
-| Hero *scroll* | Parallax halus pada foto *Hero* | mengikuti *scroll* |
-| Objek 3D (*Hero* → *Menu*) | Cangkir prosedural *low-poly* bertengger di puncak garis atap dan melayang pelan; di desktop mengikuti kursor maks `±8°`; saat *scroll* ke menu berputar ~`180°`, mengecil, lalu memudar sebelum daftar menu | mengikuti *scroll* |
-| Indikator kategori | Bergeser (`layoutId`) mengikuti posisi *scroll* | 250ms |
-| Item menu (*hover* / fokus) | Foto item membesar `1.05` | 150ms |
-| Modal | Muncul dari bawah dengan *spring* halus dan animasi saat ditutup | *spring* |
-| Suasana | Foto besar terbuka mengikuti bentuk garis atap, sekali saja | 600ms |
-| Ganti tema | Warna menyebar melingkar dari tombol Siang/Malam (View Transitions API, fallback *crossfade*); foto *crossfade* + *scale* `1.03` → `1` | 600ms |
-
-* **Easing:** `[0.22, 1, 0.36, 1]`.
-* Animasi utama hanya memakai `transform` dan `opacity` (kecuali efek pembuka foto *Suasana* dan pergantian tema).
-* Tidak ada *marquee*, *scroll-jacking*, atau *fade-up* berulang di setiap *section*.
-* `<MotionConfig reducedMotion="user">` tetap dipakai, tetapi tidak mematikan nilai dari `useScroll`. Cangkir 3D diam (gambar cadangan), tanpa parallax, zoom, atau efek melingkar saat `prefers-reduced-motion` aktif (dicek dengan `useReducedMotion()`, dan transisi CSS dengan `@media (prefers-reduced-motion)`).
-
-## 6. Perilaku UX
-* **Tanpa kedipan tema:** pasang `data-theme` lewat skrip *inline* di `<head>` sebelum render pertama.
-* **Foto dua lapis:** hanya foto tema aktif yang diprioritaskan; pasangannya dimuat setelah halaman siap.
-* **Toggle tema:** ikon dan teks "Siang" / "Malam", dengan status terpilih yang terbaca pembaca layar.
-* **Teks di atas foto:** utamakan diletakkan di bawah foto. Jika harus menimpa, pakai lapisan gelap dan uji di kedua foto.
-* **Bar bawah ponsel:** tidak menutupi konten; hormati `safe-area-inset-bottom`.
-* **Gagal muat:** foto punya warna pengganti; jika 3D gagal, halaman tetap utuh tanpanya.
-
-## 7. Gaya Tulisan
-* Sapaan santai dan jelas, pakai "kamu".
-* Tombol menyebut hasilnya: "Lihat menu", "Petunjuk arah", "Reservasi via WhatsApp".
-* Deskripsi menu menyebut bahan dan rasa, bukan pujian kosong.
-* Hindari frasa seperti "Rasakan pengalaman tak terlupakan" atau "Lebih dari sekadar kopi".
-
-## 8. Cek Anti-Template
-Sebelum rilis, pastikan tidak ada:
-* Label kecil kapital di atas setiap judul.
-* Satu kata di judul yang diberi warna atau *italic* sendiri.
-* Kartu seragam dengan radius dan bayangan sama.
-* Gradien hiasan, *glassmorphism*, emoji sebagai ikon.
-* Angka statistik atau testimoni karangan.
+## 6. Aturan Gerak & Performa
+* **Hanya animasikan `transform` (`x`, `y`, `scale`, `rotate`) dan `opacity`** agar stabil di 60 FPS.
+* **Easing Standar:** `[0.22, 1, 0.36, 1]` (*smooth editorial ease-out*).
+* **Transisi Day ↔ Night:** `0.6s` untuk warna blok & teks; `0.65s` *crossfade* `opacity` + `scale` (`1.03 ↔ 1`) pada `ThemeCrossfadeImage.tsx`.
+* **Aksesibilitas:** Wajib patuh pada `<MotionConfig reducedMotion="user">`.

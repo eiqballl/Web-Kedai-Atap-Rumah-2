@@ -29,6 +29,13 @@ export const MODAL_SPRING: Transition = {
     mass: 0.8,
 };
 
+export const TILT_SPRING: Transition = {
+    type: "spring",
+    stiffness: 260,
+    damping: 22,
+    mass: 0.6,
+};
+
 export const HERO_ZOOM_TRANSITION: Transition = {
     duration: 0.75,
     ease: EDITORIAL_EASE,

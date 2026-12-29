@@ -1,13 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { MENU_CATEGORIES, MENU_ITEMS } from "@/data/menu";
-import { CupDock } from "@/components/ui/CupDock";
 import { MenuModal } from "@/components/ui/MenuModal";
-import { INDICATOR_TRANSITION } from "@/lib/motion";
+import { INDICATOR_TRANSITION, THEME_TRANSITION } from "@/lib/motion";
 import type { MenuCategory, MenuItem } from "@/types";
+
+type FilterOption = "Semua" | MenuCategory;
+
+const FILTER_OPTIONS: readonly FilterOption[] = [
+    "Semua",
+    ...MENU_CATEGORIES,
+] as const;
 
 function formatRupiah(amount: number): string {
     return new Intl.NumberFormat("id-ID", {
@@ -18,57 +23,26 @@ function formatRupiah(amount: number): string {
     }).format(amount);
 }
 
-function toCategorySlug(category: MenuCategory): string {
-    return `menu-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+function getShortNotes(item: MenuItem): string {
+    if (item.notes && item.notes.length > 0) {
+        return item.notes.slice(0, 3).join(" · ");
+    }
+    if (item.temperatureOptions && item.temperatureOptions.length > 0) {
+        return `${item.category} · ${item.temperatureOptions.join(" / ")}`;
+    }
+    return item.category;
 }
 
 export function MenuSection() {
-    const [activeCategory, setActiveCategory] = useState<MenuCategory>("Coffee");
+    const [activeCategory, setActiveCategory] = useState<FilterOption>("Semua");
     const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
     const triggerRef = useRef<HTMLButtonElement | null>(null);
+    const shouldReduceMotion = useReducedMotion();
 
-    useEffect(() => {
-        const sections = MENU_CATEGORIES.map((cat) =>
-            document.getElementById(toCategorySlug(cat))
-        ).filter((el): el is HTMLElement => el !== null);
-
-        if (sections.length === 0) {
-            return;
-        }
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                for (const entry of entries) {
-                    if (entry.isIntersecting) {
-                        const matched = MENU_CATEGORIES.find(
-                            (cat) => toCategorySlug(cat) === entry.target.id
-                        );
-                        if (matched) {
-                            setActiveCategory(matched);
-                        }
-                    }
-                }
-            },
-            {
-                rootMargin: "-25% 0px -60% 0px",
-                threshold: 0,
-            }
-        );
-
-        for (const section of sections) {
-            observer.observe(section);
-        }
-
-        return () => observer.disconnect();
-    }, []);
-
-    const handleCategoryClick = (category: MenuCategory) => {
-        setActiveCategory(category);
-        const target = document.getElementById(toCategorySlug(category));
-        if (target) {
-            target.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-    };
+    const filteredItems =
+        activeCategory === "Semua"
+            ? MENU_ITEMS
+            : MENU_ITEMS.filter((item) => item.category === activeCategory);
 
     const handleSelectItem = (
         item: MenuItem,
@@ -81,130 +55,106 @@ export function MenuSection() {
     return (
         <section
             id="menu"
-            className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 md:px-10 md:py-24"
+            className="section-block relative z-0 min-h-[90svh] w-full scroll-mt-16 bg-[var(--sec-menu-bg)] px-4 py-24 text-[var(--sec-menu-text)] md:px-10 md:py-32"
         >
-            <div className="flex items-center justify-between gap-4 sm:gap-6">
-                <div className="min-w-0 flex-1 max-w-2xl">
-                    <h2 className="font-display text-[30px] leading-[1.15] text-[var(--text-primary)] md:text-[44px]">
-                        Daftar menu
-                    </h2>
-                    <p className="mt-3 max-w-[65ch] text-sm leading-[1.5] text-[var(--text-secondary)]">
-                        Pilih kategori untuk melompat cepat, atau ketuk nama menu untuk
-                        melihat pilihan panas/dingin dan info alergen. (Data contoh —
-                        menunggu konfirmasi pemilik)
+            <div className="relative z-20 mx-auto grid max-w-7xl grid-cols-1 md:grid-cols-12">
+                {/* Left-locked column (7 cols) leaving 5 cols empty on the right for CupStage */}
+                <div className="relative z-20 md:col-span-7 md:pr-8">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-eyebrow)] md:text-[12px]">
+                        Bar &amp; Dapur · Data Contoh
                     </p>
-                </div>
+                    <h2 className="mt-4 font-display text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[1.05] font-semibold tracking-[-0.025em]">
+                        Daftar menu.
+                    </h2>
 
-                <CupDock tilt={0.62} className="w-32 md:w-56" />
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-[200px_1fr_200px] md:gap-10 lg:grid-cols-[220px_1fr_224px]">
-                {/* Sticky Category Navigation */}
-                <aside className="sticky top-[69px] z-20 -mx-5 border-y border-[var(--border-subtle)] bg-[var(--bg-base)] px-5 py-2.5 md:top-24 md:mx-0 md:self-start md:border-y-0 md:bg-transparent md:p-0">
+                    {/* Category Filter Tabs with flex-wrap, layoutId & 44px touch target */}
                     <div
                         role="tablist"
-                        aria-label="Kategori menu"
-                        className="flex gap-2 overflow-x-auto md:flex-col md:overflow-visible"
+                        aria-label="Filter kategori menu"
+                        className="relative z-20 mt-8 flex flex-wrap gap-2"
                     >
-                        {MENU_CATEGORIES.map((category) => {
+                        {FILTER_OPTIONS.map((category) => {
                             const isActive = activeCategory === category;
                             return (
-                                <button
+                                <motion.button
                                     key={category}
                                     type="button"
                                     role="tab"
                                     aria-selected={isActive}
-                                    onClick={() => handleCategoryClick(category)}
-                                    className={`relative inline-flex min-h-[44px] shrink-0 items-center rounded-full px-4 py-2 text-left text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] md:w-full ${
+                                    whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                                    onClick={() => setActiveCategory(category)}
+                                    className={`relative z-20 inline-flex min-h-[44px] shrink-0 items-center rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sec-menu-accent)] md:text-[12px] ${
                                         isActive
-                                            ? "text-[var(--on-accent)]"
-                                            : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                                            ? "text-[var(--sec-menu-on-accent)]"
+                                            : "border border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                                     }`}
                                 >
                                     {isActive ? (
                                         <motion.span
                                             layoutId="activeMenuCategory"
                                             transition={INDICATOR_TRANSITION}
-                                            className="absolute inset-0 rounded-full bg-[var(--accent)]"
+                                            className="absolute inset-0 rounded-full bg-[var(--sec-menu-accent)]"
                                         />
                                     ) : null}
                                     <span className="relative z-10">{category}</span>
-                                </button>
+                                </motion.button>
                             );
                         })}
                     </div>
-                </aside>
 
-                {/* Full Menu List (All 12 items always visible) */}
-                <div className="space-y-12">
-                    {MENU_CATEGORIES.map((category) => {
-                        const items = MENU_ITEMS.filter(
-                            (item) => item.category === category
-                        );
-                        return (
-                            <div
-                                key={category}
-                                id={toCategorySlug(category)}
-                                className="scroll-mt-36 md:scroll-mt-24"
-                            >
-                                <h3 className="border-b border-[var(--border-control)] pb-2.5 font-display text-2xl text-[var(--text-primary)]">
-                                    {category}
-                                </h3>
+                    {/* Thin Editorial Menu Rows (1px hairline divider) */}
+                    <motion.ul
+                        layout
+                        className="relative z-20 mt-8 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]"
+                    >
+                        <AnimatePresence mode="popLayout">
+                            {filteredItems.map((item) => (
+                                <motion.li
+                                    key={item.id}
+                                    layout
+                                    initial={
+                                        shouldReduceMotion
+                                            ? false
+                                            : { opacity: 0, y: 8 }
+                                    }
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={
+                                        shouldReduceMotion
+                                            ? { opacity: 0 }
+                                            : { opacity: 0, y: -6 }
+                                    }
+                                    transition={THEME_TRANSITION}
+                                    className="will-change-transform"
+                                >
+                                    <motion.button
+                                        type="button"
+                                        whileTap={shouldReduceMotion ? undefined : { scale: 0.99 }}
+                                        onClick={(event) =>
+                                            handleSelectItem(item, event.currentTarget)
+                                        }
+                                        className="group relative z-20 flex min-h-[56px] w-full items-baseline justify-between gap-4 py-4 text-left transition-opacity duration-150 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sec-menu-accent)]"
+                                    >
+                                        <div className="min-w-0 flex-1">
+                                            <span className="block font-display text-[1.125rem] leading-snug font-semibold tracking-tight md:text-[1.375rem]">
+                                                {item.name}
+                                            </span>
+                                            <span className="mt-1 block text-xs tracking-wide text-[var(--text-secondary)]">
+                                                {getShortNotes(item)}
+                                            </span>
+                                        </div>
 
-                                <ul className="divide-y divide-[var(--border-subtle)]">
-                                    {items.map((item) => (
-                                        <li key={item.id}>
-                                            <button
-                                                type="button"
-                                                onClick={(event) =>
-                                                    handleSelectItem(
-                                                        item,
-                                                        event.currentTarget
-                                                    )
-                                                }
-                                                className="group flex min-h-[44px] w-full items-start gap-4 py-4 text-left transition-colors duration-150 hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-                                            >
-                                                {item.image ? (
-                                                    <div className="relative mt-0.5 h-16 w-16 shrink-0 overflow-hidden rounded-[4px] bg-[var(--border-subtle)]">
-                                                        <Image
-                                                            src={item.image}
-                                                            alt={item.name}
-                                                            fill
-                                                            sizes="64px"
-                                                            className="object-cover transition-transform duration-150 group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-visible:scale-100"
-                                                        />
-                                                    </div>
-                                                ) : null}
-
-                                                <div className="min-w-0 flex-1">
-                                                    <div className="flex items-baseline justify-between gap-4">
-                                                        <span className="text-[18px] leading-[1.35] font-semibold text-[var(--text-primary)] transition-colors duration-150 group-hover:text-[var(--accent)] md:text-[20px]">
-                                                            {item.name}
-                                                        </span>
-                                                        <span className="shrink-0 text-[16px] font-semibold tabular-nums text-[var(--text-primary)] md:text-[18px]">
-                                                            {formatRupiah(item.price)}
-                                                        </span>
-                                                    </div>
-                                                    <p className="mt-1.5 max-w-[65ch] text-sm leading-[1.5] text-[var(--text-secondary)]">
-                                                        {item.description}
-                                                    </p>
-                                                </div>
-                                            </button>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        );
-                    })}
+                                        <span className="shrink-0 text-sm font-semibold tabular-nums text-[var(--sec-menu-accent)] md:text-base">
+                                            {formatRupiah(item.price)}
+                                        </span>
+                                    </motion.button>
+                                </motion.li>
+                            ))}
+                        </AnimatePresence>
+                    </motion.ul>
                 </div>
 
-                {/* Empty right-side lane reserved for the 3D cup path on desktop */}
-                <div
-                    aria-hidden="true"
-                    className="hidden md:flex md:flex-col md:justify-end"
-                >
-                    <CupDock tilt={0.62} className="w-48 lg:w-56" />
-                </div>
+                {/* Empty right column reserved exclusively for CupStage */}
+                <div aria-hidden="true" className="hidden md:col-span-5 md:block" />
             </div>
 
             <MenuModal

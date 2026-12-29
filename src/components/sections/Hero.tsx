@@ -1,127 +1,81 @@
 "use client";
 
-import { useMemo, useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, Clock, MapPin } from "lucide-react";
-import { CupDock } from "@/components/ui/CupDock";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowDown } from "lucide-react";
 import { ThemeCrossfadeImage } from "@/components/ui/ThemeCrossfadeImage";
 import { CAFE_INFO } from "@/data/info";
-import { HERO_LINE_TRANSITION, HERO_ZOOM_TRANSITION } from "@/lib/motion";
-import { getOpeningStatusWita } from "@/lib/time";
+import { HERO_LINE_TRANSITION } from "@/lib/motion";
 
 export function Hero() {
-    const heroRef = useRef<HTMLElement>(null);
     const shouldReduceMotion = useReducedMotion();
-    const status = useMemo(() => getOpeningStatusWita(CAFE_INFO.schedule), []);
-
-    const { scrollYProgress } = useScroll({
-        target: heroRef,
-        offset: ["start start", "end start"],
-    });
-
-    const parallaxY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
 
     return (
         <section
             id="top"
-            ref={heroRef}
-            className="mx-auto max-w-6xl px-5 pt-6 pb-16 md:px-10 md:pt-8 md:pb-24"
+            className="section-block relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[var(--sec-hero-bg)] px-4 pt-24 pb-24 text-[var(--sec-hero-text)] md:px-10 md:pt-28 md:pb-12"
         >
-            {/* Hero photo with gentle gable roof cut at bottom edge */}
+            {/* Subtle Transparent Cafe Photo Background + Color Overlay (z-0) */}
             <div
-                className="relative h-[42svh] min-h-[260px] w-full overflow-hidden rounded-[4px] md:h-[52svh]"
-                style={{
-                    clipPath:
-                        "polygon(0 0, 100% 0, 100% 93%, 68% 93%, 50% 82%, 32% 93%, 0 93%)",
-                }}
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
             >
-                <motion.div
-                    initial={shouldReduceMotion ? false : { scale: 1.06 }}
-                    animate={{ scale: 1 }}
-                    transition={HERO_ZOOM_TRANSITION}
-                    style={shouldReduceMotion ? undefined : { y: parallaxY }}
-                    className="h-full w-full will-change-transform"
-                >
+                <div className="h-full w-full opacity-25 mix-blend-multiply">
                     <ThemeCrossfadeImage
                         daySrc={CAFE_INFO.heroPhoto.daySrc}
                         nightSrc={CAFE_INFO.heroPhoto.nightSrc}
                         alt={CAFE_INFO.heroPhoto.alt}
-                        sizes="(max-width: 768px) 100vw, 1152px"
+                        sizes="100vw"
                         priority
                         className="h-full w-full"
                     />
-                </motion.div>
-            </div>
-
-            {/* Text placed cleanly below photo for guaranteed contrast */}
-            <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-                <div className="max-w-2xl">
-                    <motion.div
-                        initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ ...HERO_LINE_TRANSITION, delay: shouldReduceMotion ? 0 : 0.25 }}
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-secondary)]"
-                    >
-                        <Clock
-                            className="h-4 w-4 shrink-0 text-[var(--accent)]"
-                            aria-hidden="true"
-                        />
-                        <span suppressHydrationWarning>
-                            {status.label} (WITA)
-                        </span>
-                    </motion.div>
-
-                    <div className="overflow-hidden">
-                        <motion.h1
-                            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ ...HERO_LINE_TRANSITION, delay: shouldReduceMotion ? 0 : 0.42 }}
-                            className="mt-3 font-display text-[40px] leading-[1.05] tracking-tight text-[var(--text-primary)] md:text-[72px]"
-                        >
-                            Kedai Atap Rumah&nbsp;2
-                        </motion.h1>
-                    </div>
-
-                    <div className="overflow-hidden">
-                        <motion.p
-                            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ ...HERO_LINE_TRANSITION, delay: shouldReduceMotion ? 0 : 0.58 }}
-                            className="mt-4 max-w-[65ch] text-base leading-[1.6] text-[var(--text-secondary)] md:text-[17px]"
-                        >
-                            Satu kedai di {CAFE_INFO.city} dengan dua suasana: terang dan
-                            sejuk saat siang, hangat di bawah lampu teras saat malam.
-                        </motion.p>
-                    </div>
-
-                    <motion.div
-                        initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ ...HERO_LINE_TRANSITION, delay: shouldReduceMotion ? 0 : 0.74 }}
-                        className="mt-7 flex flex-wrap items-center gap-3"
-                    >
-                        <a
-                            href="#menu"
-                            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--on-accent)] transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-                        >
-                            <span>Lihat menu</span>
-                            <ArrowDown className="h-4 w-4" aria-hidden="true" />
-                        </a>
-
-                        <a
-                            href={CAFE_INFO.mapsUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-control)] bg-[var(--bg-surface)] px-6 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-                        >
-                            <MapPin className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                            <span>Petunjuk arah</span>
-                        </a>
-                    </motion.div>
                 </div>
-
-                <CupDock className="w-44 self-center md:w-72" />
+                <div className="absolute inset-0 bg-[var(--sec-hero-bg)]/80" />
             </div>
+
+            {/* Top spacer */}
+            <div aria-hidden="true" className="relative z-[5] h-4" />
+
+            {/* Giant Background Display Text (z-[5], behind persistent 3D cup at z-10) */}
+            <div className="pointer-events-none relative z-[5] flex flex-1 items-center justify-center">
+                <motion.h1
+                    initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={HERO_LINE_TRANSITION}
+                    className="select-none text-center font-display text-[clamp(4.5rem,15vw,13rem)] leading-[0.9] font-bold tracking-[-0.04em] uppercase"
+                >
+                    ATAP
+                    <br />
+                    RUMAH&nbsp;2
+                </motion.h1>
+            </div>
+
+            {/* Bottom-Left Short Subtitle + Single Primary CTA (z-20, above cup) */}
+            <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                    ...HERO_LINE_TRANSITION,
+                    delay: shouldReduceMotion ? 0 : 0.18,
+                }}
+                className="relative z-20 mx-auto flex w-full max-w-7xl flex-col items-start gap-6 md:flex-row md:items-end md:justify-between"
+            >
+                <p className="max-w-[46ch] text-[15px] leading-[1.6] text-[var(--text-secondary)] md:text-[16px]">
+                    Satu kedai di Samarinda dengan dua suasana: terang di siang hari,
+                    hangat saat malam tiba.
+                </p>
+
+                <motion.a
+                    href="#menu"
+                    whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                    className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[var(--sec-hero-accent)] px-6 py-3 text-sm font-semibold text-[var(--sec-hero-on-accent)] transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+                >
+                    <span>Lihat Menu</span>
+                    <ArrowDown
+                        className="h-4 w-4 transition-transform duration-150 group-hover:translate-y-0.5 motion-reduce:transform-none"
+                        aria-hidden="true"
+                    />
+                </motion.a>
+            </motion.div>
         </section>
     );
 }
