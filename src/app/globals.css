@@ -24,6 +24,7 @@
 }
 
 @theme inline {
+    --color-base: var(--bg-base);
     --color-bg-base: var(--bg-base);
     --color-bg-surface: var(--bg-surface);
     --color-text-primary: var(--text-primary);

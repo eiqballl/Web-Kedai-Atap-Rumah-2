@@ -1,4 +1,5 @@
 import { MapPin, MessageCircle } from "lucide-react";
+import { CupDock } from "@/components/ui/CupDock";
 import { CAFE_INFO, getWhatsAppReservationUrl } from "@/data/info";
 
 export function Visit() {
@@ -11,9 +12,12 @@ export function Visit() {
         >
             <div className="grid grid-cols-1 gap-10 border-t border-[var(--border-subtle)] pt-12 md:grid-cols-12 md:gap-12">
                 <div className="md:col-span-6">
-                    <h2 className="font-display text-[30px] leading-[1.15] text-[var(--text-primary)] md:text-[44px]">
-                        Kunjungi kami
-                    </h2>
+                    <div className="flex items-center justify-between gap-4">
+                        <h2 className="min-w-0 flex-1 font-display text-[30px] leading-[1.15] text-[var(--text-primary)] md:text-[44px]">
+                            Kunjungi kami
+                        </h2>
+                        <CupDock className="w-40 rounded-full bg-base md:w-64" />
+                    </div>
                     <p className="mt-4 max-w-[65ch] text-base leading-[1.6] text-[var(--text-secondary)]">
                         {CAFE_INFO.address}
                     </p>

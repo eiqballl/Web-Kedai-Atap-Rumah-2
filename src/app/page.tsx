@@ -6,7 +6,7 @@ import { Gallery } from "@/components/sections/Gallery";
 import { Hero } from "@/components/sections/Hero";
 import { MenuSection } from "@/components/sections/MenuSection";
 import { Visit } from "@/components/sections/Visit";
-import { Scene3DLoader } from "@/components/ui/Scene3DLoader";
+import { CupStage } from "@/components/ui/CupStage";
 
 export default function HomePage() {
     return (
@@ -21,7 +21,7 @@ export default function HomePage() {
             </main>
             <Footer />
             <MobileBar />
-            <Scene3DLoader />
+            <CupStage />
         </>
     );
 }

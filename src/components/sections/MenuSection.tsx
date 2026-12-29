@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { MENU_CATEGORIES, MENU_ITEMS } from "@/data/menu";
+import { CupDock } from "@/components/ui/CupDock";
 import { MenuModal } from "@/components/ui/MenuModal";
 import { INDICATOR_TRANSITION } from "@/lib/motion";
 import type { MenuCategory, MenuItem } from "@/types";
@@ -82,18 +83,22 @@ export function MenuSection() {
             id="menu"
             className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 md:px-10 md:py-24"
         >
-            <div className="max-w-2xl">
-                <h2 className="font-display text-[30px] leading-[1.15] text-[var(--text-primary)] md:text-[44px]">
-                    Daftar menu
-                </h2>
-                <p className="mt-3 max-w-[65ch] text-sm leading-[1.5] text-[var(--text-secondary)]">
-                    Pilih kategori untuk melompat cepat, atau ketuk nama menu untuk
-                    melihat pilihan panas/dingin dan info alergen. (Data contoh —
-                    menunggu konfirmasi pemilik)
-                </p>
+            <div className="flex items-center justify-between gap-4 sm:gap-6">
+                <div className="min-w-0 flex-1 max-w-2xl">
+                    <h2 className="font-display text-[30px] leading-[1.15] text-[var(--text-primary)] md:text-[44px]">
+                        Daftar menu
+                    </h2>
+                    <p className="mt-3 max-w-[65ch] text-sm leading-[1.5] text-[var(--text-secondary)]">
+                        Pilih kategori untuk melompat cepat, atau ketuk nama menu untuk
+                        melihat pilihan panas/dingin dan info alergen. (Data contoh —
+                        menunggu konfirmasi pemilik)
+                    </p>
+                </div>
+
+                <CupDock tilt={0.62} className="w-32 md:w-56" />
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-[220px_1fr] md:gap-12">
+            <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-[200px_1fr_200px] md:gap-10 lg:grid-cols-[220px_1fr_224px]">
                 {/* Sticky Category Navigation */}
                 <aside className="sticky top-[69px] z-20 -mx-5 border-y border-[var(--border-subtle)] bg-[var(--bg-base)] px-5 py-2.5 md:top-24 md:mx-0 md:self-start md:border-y-0 md:bg-transparent md:p-0">
                     <div
@@ -191,6 +196,14 @@ export function MenuSection() {
                             </div>
                         );
                     })}
+                </div>
+
+                {/* Empty right-side lane reserved for the 3D cup path on desktop */}
+                <div
+                    aria-hidden="true"
+                    className="hidden md:flex md:flex-col md:justify-end"
+                >
+                    <CupDock tilt={0.62} className="w-48 lg:w-56" />
                 </div>
             </div>
 

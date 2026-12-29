@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { CupDock } from "@/components/ui/CupDock";
 import { ThemeCrossfadeImage } from "@/components/ui/ThemeCrossfadeImage";
 import { CAFE_INFO } from "@/data/info";
 import { THEME_TRANSITION } from "@/lib/motion";
@@ -16,13 +17,7 @@ export function Ambience() {
             id="suasana"
             className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 md:px-10 md:py-24"
         >
-            <div className="max-w-2xl">
-                <h2 className="font-display text-[30px] leading-[1.15] text-[var(--text-primary)] md:text-[44px]">
-                    Suasana di bawah atap
-                </h2>
-            </div>
-
-            <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
                 <div className="lg:col-span-7">
                     <motion.div
                         initial={
@@ -51,6 +46,13 @@ export function Ambience() {
                 </div>
 
                 <div className="space-y-6 lg:col-span-5">
+                    <div>
+                        <CupDock className="mb-4 w-36 md:w-60" />
+                        <h2 className="font-display text-[30px] leading-[1.15] text-[var(--text-primary)] md:text-[44px]">
+                            Suasana di bawah atap
+                        </h2>
+                    </div>
+
                     {CAFE_INFO.ambienceHighlights.map((item) => (
                         <div
                             key={item.id}

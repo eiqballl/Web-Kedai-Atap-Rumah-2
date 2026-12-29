@@ -12,7 +12,7 @@ Instruksi wajib bagi AI coding agent untuk proyek **Kedai Atap Rumah 2**.
 * Next.js (App Router, `src/`) + TypeScript (strict, tanpa `any`)
 * Tailwind CSS (token warna via CSS Variables di `globals.css`)
 * Framer Motion (`framer-motion`)
-* Three.js (`three`, `@react-three/fiber`, `@react-three/drei`) untuk `Scene3D`
+* Three.js (`three`) untuk `CupStage`
 * Lucide React (`lucide-react`)
 * Font: `Young Serif` & `Plus Jakarta Sans` via `next/font/google`
 * Jangan menambah dependensi lain tanpa persetujuan.
@@ -25,7 +25,7 @@ src/
 │   ├── providers/  # ThemeProvider.tsx, MotionProvider.tsx
 │   ├── layout/     # Navbar.tsx, MobileBar.tsx, Footer.tsx
 │   ├── sections/   # Hero.tsx, MenuSection.tsx, Ambience.tsx, Gallery.tsx, Visit.tsx
-│   └── ui/         # Scene3D.tsx, ThemeCrossfadeImage.tsx, ThemeToggle.tsx, MenuModal.tsx
+│   └── ui/         # CupStage.tsx, CupDock.tsx, ThemeCrossfadeImage.tsx, ThemeToggle.tsx, MenuModal.tsx
 ├── data/           # menu.ts, gallery.ts, info.ts
 ├── lib/            # motion.ts, time.ts
 └── types/          # index.ts
