@@ -27,7 +27,7 @@ export function Gallery() {
         <section
             id="galeri"
             ref={galleryRef}
-            className="section-block relative z-0 overflow-hidden bg-[var(--sec-gallery-bg)] py-24 text-[var(--sec-gallery-text)] scroll-mt-16 md:py-32"
+            className="section-block relative z-0 overflow-hidden bg-[var(--sec-gallery-bg)] py-24 text-[var(--sec-gallery-text)] md:py-32"
         >
             {/* Right-aligned header with >= 48px clearance (md:pl-12) from left cup */}
             <div className="relative z-20 mx-auto max-w-7xl px-4 md:px-10">

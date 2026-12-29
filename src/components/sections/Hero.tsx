@@ -35,19 +35,31 @@ export function Hero() {
             {/* Top spacer */}
             <div aria-hidden="true" className="relative z-[5] h-4" />
 
-            {/* Giant Background Display Text (z-[5], behind persistent 3D cup at z-10) */}
-            <div className="pointer-events-none relative z-[5] flex flex-1 items-center justify-center">
-                <motion.h1
-                    initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
+            {/* Depth-Sandwiched Display Text: "ATAP" behind cup (z-[5]), "RUMAH 2" in front of cup (z-20) */}
+            <h1 className="pointer-events-none flex flex-1 flex-col items-center justify-center select-none text-center font-display text-[clamp(4.5rem,15vw,13rem)] leading-[0.9] font-bold tracking-[-0.04em] uppercase">
+                <motion.span
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={HERO_LINE_TRANSITION}
-                    className="select-none text-center font-display text-[clamp(4.5rem,15vw,13rem)] leading-[0.9] font-bold tracking-[-0.04em] uppercase"
+                    className="relative z-[5] block"
                 >
                     ATAP
-                    <br />
+                </motion.span>
+                <motion.span
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                        ...HERO_LINE_TRANSITION,
+                        delay: shouldReduceMotion ? 0 : 0.08,
+                    }}
+                    style={{
+                        textShadow: "0 14px 36px rgba(28, 22, 19, 0.35)",
+                    }}
+                    className="relative z-20 block"
+                >
                     RUMAH&nbsp;2
-                </motion.h1>
-            </div>
+                </motion.span>
+            </h1>
 
             {/* Bottom-Left Short Subtitle + Single Primary CTA (z-20, above cup) */}
             <motion.div

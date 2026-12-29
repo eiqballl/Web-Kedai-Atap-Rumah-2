@@ -13,7 +13,7 @@ export function Ambience() {
     return (
         <section
             id="suasana"
-            className="section-block relative z-0 min-h-[85svh] w-full scroll-mt-16 bg-[var(--sec-ambience-bg)] px-4 py-24 text-[var(--sec-ambience-text)] md:px-10 md:py-32"
+            className="section-block relative z-0 min-h-[85svh] w-full bg-[var(--sec-ambience-bg)] px-4 py-24 text-[var(--sec-ambience-text)] md:px-10 md:py-32"
         >
             <div className="relative z-20 mx-auto max-w-7xl">
                 {/* Right-aligned editorial block with >= 48px clearance (md:pl-12) from left cup */}

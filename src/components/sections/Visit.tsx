@@ -15,7 +15,7 @@ export function Visit() {
     return (
         <section
             id="kunjungi"
-            className="section-block relative z-0 flex min-h-[85svh] w-full scroll-mt-16 flex-col justify-between bg-[var(--sec-visit-bg)] px-4 py-24 text-[var(--sec-visit-text)] md:px-10 md:py-32"
+            className="section-block relative z-0 flex min-h-[85svh] w-full flex-col justify-between bg-[var(--sec-visit-bg)] px-4 py-24 text-[var(--sec-visit-text)] md:px-10 md:py-32"
         >
             <div className="relative z-20 mx-auto w-full max-w-7xl">
                 {/* Operating Hours Badge */}

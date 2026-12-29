@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
     motion,
+    useMotionValue,
     useMotionValueEvent,
     useReducedMotion,
     useScroll,
@@ -13,7 +14,15 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 const SIZE = 420;
-const SCROLL_STOPS = [0, 0.22, 0.48, 0.75, 0.96];
+const SCROLL_STOPS = [0, 0.2, 1];
+
+const COLOR_ORIGINAL = new THREE.Color("#9E3B28");
+const COLOR_PAGE2 = new THREE.Color("#D8A86E");
+
+function smoothstep(edge0: number, edge1: number, x: number): number {
+    const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
+    return t * t * (3 - 2 * t);
+}
 
 /** Permukaan kopi dengan latte art berbentuk atap pelana. */
 function latteTexture() {
@@ -42,17 +51,17 @@ function latteTexture() {
 
 function buildCup() {
     const cup = new THREE.Group();
-    const glaze = (color: string) =>
+    const glaze = (color: string, roughness = 0.32) =>
         new THREE.MeshPhysicalMaterial({
             color,
-            roughness: 0.28,
-            clearcoat: 1,
-            clearcoatRoughness: 0.12,
+            roughness,
+            clearcoat: 0.9,
+            clearcoatRoughness: 0.14,
             side: THREE.DoubleSide,
         });
-    const red = glaze("#9E3B28");
-    const cream = glaze("#F4EEE2");
-    const clay = new THREE.MeshStandardMaterial({ color: "#B98E6C", roughness: 0.9 });
+    const bodyMaterial = glaze("#9E3B28", 0.3);
+    const cream = glaze("#F4EEE2", 0.36);
+    const clay = new THREE.MeshStandardMaterial({ color: "#8D6E56", roughness: 0.9 });
     const lathe = (points: [number, number][], material: THREE.Material) => {
         const mesh = new THREE.Mesh(
             new THREE.LatheGeometry(
@@ -80,7 +89,7 @@ function buildCup() {
             [0.96, 0.8],
             [0.99, 1.12],
         ],
-        red
+        bodyMaterial
     );
     lathe(
         [
@@ -118,7 +127,7 @@ function buildCup() {
             [0.84, 0.38],
         ].map(([x, y]) => new THREE.Vector3(x, y, 0))
     );
-    cup.add(new THREE.Mesh(new THREE.TubeGeometry(handle, 48, 0.1, 20), red));
+    cup.add(new THREE.Mesh(new THREE.TubeGeometry(handle, 48, 0.1, 20), bodyMaterial));
 
     const coffee = new THREE.Mesh(
         new THREE.CircleGeometry(0.9, 72),
@@ -128,7 +137,7 @@ function buildCup() {
     coffee.position.y = 1.1;
     cup.add(coffee);
     cup.position.y = -0.55;
-    return cup;
+    return { cup, bodyMaterial };
 }
 
 export function CupStage() {
@@ -137,7 +146,8 @@ export function CupStage() {
     const shouldReduceMotion = useReducedMotion();
     const [isMobile, setIsMobile] = useState(false);
 
-    const { scrollYProgress } = useScroll();
+    const { scrollY, scrollYProgress } = useScroll();
+    const lockY = useMotionValue(0);
     const smoothProgress = useSpring(scrollYProgress, {
         stiffness: 110,
         damping: 26,
@@ -148,6 +158,22 @@ export function CupStage() {
         scrollProgressRef.current = latest;
     });
 
+    useMotionValueEvent(scrollY, "change", (latestY) => {
+        const ambienceEl = document.getElementById("suasana");
+        if (!ambienceEl) return;
+        const centerOffset =
+            window.innerWidth >= 768
+                ? ambienceEl.offsetHeight * 0.45
+                : ambienceEl.offsetHeight * 0.32;
+        const stopScrollY =
+            ambienceEl.offsetTop + centerOffset - window.innerHeight / 2;
+        if (latestY > stopScrollY) {
+            lockY.set(stopScrollY - latestY);
+        } else {
+            lockY.set(0);
+        }
+    });
+
     useEffect(() => {
         const media = window.matchMedia("(max-width: 767px)");
         const update = () => setIsMobile(media.matches);
@@ -156,43 +182,43 @@ export function CupStage() {
         return () => media.removeEventListener("change", update);
     }, []);
 
-    // Desktop choreography: Hero (0%) -> Ambience (-29vw, 0.78) -> Menu (+30vw, 0.78) -> Gallery (-28vw, 0.76) -> Visit (0%, 0.95)
+    // Desktop choreography: Hero (0%) -> Ambience (left -28vw, stops at Page 2)
     const desktopX = useTransform(
         smoothProgress,
         SCROLL_STOPS,
-        ["0vw", "-29vw", "30vw", "-28vw", "0vw"]
+        ["0vw", "-28vw", "-28vw"]
     );
     const desktopScale = useTransform(
         smoothProgress,
         SCROLL_STOPS,
-        [1, 0.78, 0.78, 0.76, 0.95]
+        [1, 0.82, 0.82]
     );
     const desktopRotate = useTransform(
         smoothProgress,
         SCROLL_STOPS,
-        [0, -8, 7, -5, 0]
+        [0, -8, -8]
     );
 
-    // Mobile choreography: smaller scale, kept centered/top & lower opacity in middle sections
+    // Mobile choreography: clear opacity & stops at Page 2
     const mobileY = useTransform(
         smoothProgress,
         SCROLL_STOPS,
-        ["0vh", "-26vh", "-28vh", "-26vh", "-10vh"]
+        ["0vh", "-22vh", "-22vh"]
     );
     const mobileScale = useTransform(
         smoothProgress,
         SCROLL_STOPS,
-        [0.62, 0.5, 0.52, 0.5, 0.58]
+        [0.62, 0.54, 0.54]
     );
     const mobileRotate = useTransform(
         smoothProgress,
         SCROLL_STOPS,
-        [0, -4, 4, -3, 0]
+        [0, -4, -4]
     );
     const mobileOpacity = useTransform(
         smoothProgress,
         SCROLL_STOPS,
-        [1, 0.32, 0.28, 0.32, 0.85]
+        [1, 0.92, 0.92]
     );
 
     useEffect(() => {
@@ -216,13 +242,20 @@ export function CupStage() {
         const scene = new THREE.Scene();
         const pmrem = new THREE.PMREMGenerator(renderer);
         scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-        const key = new THREE.DirectionalLight("#ffffff", 1.6);
+        const key = new THREE.DirectionalLight("#ffffff", 1.55);
         key.position.set(-3, 5, 4);
         scene.add(key);
+
+        const rim = new THREE.DirectionalLight("#fff3df", 1.9);
+        rim.position.set(3.5, 4.5, -4);
+        scene.add(rim);
+
+        const fill = new THREE.HemisphereLight("#f7ebd9", "#2a1f1a", 0.45);
+        scene.add(fill);
         const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
         camera.position.set(0, 3.1, 6.6);
         camera.lookAt(0, 0, 0);
-        const cup = buildCup();
+        const { cup, bodyMaterial } = buildCup();
         const spin = new THREE.Group();
         spin.add(cup);
         scene.add(spin);
@@ -233,16 +266,21 @@ export function CupStage() {
             frame = requestAnimationFrame(draw);
             const night = document.documentElement.dataset.theme === "night";
             key.color.set(night ? "#ffbf70" : "#ffffff");
-            renderer.toneMappingExposure = night ? 0.82 : 1;
+            rim.color.set(night ? "#ffbf70" : "#fff3df");
+            renderer.toneMappingExposure = night ? 0.85 : 1;
 
             if (shouldReduceMotion) {
+                bodyMaterial.color.copy(COLOR_ORIGINAL);
                 spin.rotation.set(0, -0.5, 0);
                 spin.position.y = 0;
             } else {
-                const p = scrollProgressRef.current;
+                const p = Math.min(scrollProgressRef.current, 0.22);
+                const page2Blend = smoothstep(0.06, 0.2, p);
+                bodyMaterial.color.lerpColors(COLOR_ORIGINAL, COLOR_PAGE2, page2Blend);
+
                 spin.rotation.y =
-                    -0.5 + p * Math.PI * 4 + Math.sin(time / 1600) * 0.12;
-                spin.rotation.x = p > 0.35 && p < 0.62 ? 0.25 : 0;
+                    -0.5 + p * Math.PI * 5 + Math.sin(time / 1600) * 0.12;
+                spin.rotation.x = 0;
                 spin.position.y = Math.sin(time / 900) * 0.05;
             }
 
@@ -271,6 +309,7 @@ export function CupStage() {
             }
           : {
                 x: desktopX,
+                y: lockY,
                 scale: desktopScale,
                 rotate: desktopRotate,
             };
@@ -281,13 +320,27 @@ export function CupStage() {
             className="pointer-events-none fixed inset-0 z-10 flex items-center justify-center overflow-hidden"
         >
             <motion.div
-                ref={host}
-                style={{
-                    ...motionStyle,
-                    filter: "drop-shadow(0 24px 36px rgba(18, 14, 12, 0.22))",
-                }}
+                style={shouldReduceMotion || !isMobile ? undefined : { y: lockY }}
                 className="pointer-events-none flex items-center justify-center will-change-transform"
-            />
+            >
+                <motion.div
+                    ref={host}
+                    style={{
+                        ...motionStyle,
+                        filter: "drop-shadow(0 24px 36px rgba(18, 14, 12, 0.22))",
+                    }}
+                    className="pointer-events-none relative flex items-center justify-center will-change-transform"
+                >
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -inset-6 -z-10 rounded-full"
+                        style={{
+                            background:
+                                "radial-gradient(circle, rgba(28, 22, 19, 0.26) 0%, rgba(28, 22, 19, 0) 68%)",
+                        }}
+                    />
+                </motion.div>
+            </motion.div>
         </div>
     );
 }
