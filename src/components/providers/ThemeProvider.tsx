@@ -2,8 +2,9 @@
 
 import { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
+import { getAutoThemeForWita, type ThemeMode } from "@/lib/time";
 
-export type ThemeMode = "day" | "night";
+export type { ThemeMode };
 
 interface ThemeContextValue {
     theme: ThemeMode;
@@ -26,7 +27,7 @@ function getThemeSnapshot(): ThemeMode {
     } catch {
         // Ignore localStorage access errors in restricted environments.
     }
-    return "day";
+    return getAutoThemeForWita();
 }
 
 function getServerThemeSnapshot(): ThemeMode {

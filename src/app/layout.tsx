@@ -1,30 +1,31 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
-import { MotionConfig } from "framer-motion";
+import { Plus_Jakarta_Sans, Young_Serif } from "next/font/google";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import "./globals.css";
 
-const playfairDisplay = Playfair_Display({
+const youngSerif = Young_Serif({
     subsets: ["latin"],
-    weight: ["500", "600", "700"],
-    style: ["normal", "italic"],
-    variable: "--font-playfair",
+    weight: "400",
+    variable: "--font-young-serif",
     display: "swap",
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
     subsets: ["latin"],
-    weight: ["400", "500", "600", "700"],
+    weight: ["400", "600"],
     variable: "--font-jakarta",
     display: "swap",
 });
 
 export const metadata: Metadata = {
-    title: "Kedai Atap — Interactive Brand Showcase & Digital Menu",
+    title: "Kedai Atap Rumah 2 — Etalase & Menu Digital",
     description:
-        "Kedai kopi di Samarinda dengan suasana siang yang tenang dan malam yang hangat. Jelajahi menu digital dan atmosfer Kedai Atap Rumah 2.",
+        "Satu kedai, dua suasana di Samarinda. Lihat tampilan siang dan malam, daftar menu lengkap, jam buka WITA, dan petunjuk arah ke Kedai Atap Rumah 2.",
 };
+
+const THEME_INIT_SCRIPT = `(function(){try{var s=window.localStorage.getItem("kedai-atap-theme");if(s==="day"||s==="night"){document.documentElement.setAttribute("data-theme",s);return;}var h=parseInt(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Makassar",hour:"numeric",hour12:false}).format(new Date()),10);if(h===24)h=0;var t=(h>=18||h<6)?"night":"day";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();`;
 
 interface RootLayoutProps {
     children: ReactNode;
@@ -36,12 +37,15 @@ export default function RootLayout({ children }: RootLayoutProps) {
             lang="id"
             data-theme="day"
             suppressHydrationWarning
-            className={`${playfairDisplay.variable} ${plusJakartaSans.variable}`}
+            className={`${youngSerif.variable} ${plusJakartaSans.variable}`}
         >
-            <body className="min-h-screen antialiased selection:bg-[var(--accent-primary)] selection:text-white">
-                <MotionConfig reducedMotion="user">
+            <head>
+                <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+            </head>
+            <body className="min-h-screen antialiased selection:bg-[var(--accent)] selection:text-[var(--on-accent)]">
+                <MotionProvider>
                     <ThemeProvider>{children}</ThemeProvider>
-                </MotionConfig>
+                </MotionProvider>
             </body>
         </html>
     );

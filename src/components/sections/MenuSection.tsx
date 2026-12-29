@@ -1,21 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { MENU_CATEGORIES, MENU_ITEMS } from "@/data/menu";
 import { MenuModal } from "@/components/ui/MenuModal";
-import { TiltCard } from "@/components/ui/TiltCard";
-import { EDITORIAL_TRANSITION, LAYOUT_SPRING } from "@/lib/motion";
+import { INDICATOR_TRANSITION } from "@/lib/motion";
 import type { MenuCategory, MenuItem } from "@/types";
-
-type FilterOption = "Semua" | MenuCategory;
-
-const FILTER_OPTIONS: readonly FilterOption[] = [
-    "Semua",
-    ...MENU_CATEGORIES,
-] as const;
 
 function formatRupiah(amount: number): string {
     return new Intl.NumberFormat("id-ID", {
@@ -26,142 +16,173 @@ function formatRupiah(amount: number): string {
     }).format(amount);
 }
 
-export function MenuSection() {
-    const [activeCategory, setActiveCategory] = useState<FilterOption>("Semua");
-    const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
+function toCategorySlug(category: MenuCategory): string {
+    return `menu-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+}
 
-    const filteredItems =
-        activeCategory === "Semua"
-            ? MENU_ITEMS
-            : MENU_ITEMS.filter((item) => item.category === activeCategory);
+export function MenuSection() {
+    const [activeCategory, setActiveCategory] = useState<MenuCategory>("Coffee");
+    const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
+    const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+    useEffect(() => {
+        const sections = MENU_CATEGORIES.map((cat) =>
+            document.getElementById(toCategorySlug(cat))
+        ).filter((el): el is HTMLElement => el !== null);
+
+        if (sections.length === 0) {
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (entry.isIntersecting) {
+                        const matched = MENU_CATEGORIES.find(
+                            (cat) => toCategorySlug(cat) === entry.target.id
+                        );
+                        if (matched) {
+                            setActiveCategory(matched);
+                        }
+                    }
+                }
+            },
+            {
+                rootMargin: "-25% 0px -60% 0px",
+                threshold: 0,
+            }
+        );
+
+        for (const section of sections) {
+            observer.observe(section);
+        }
+
+        return () => observer.disconnect();
+    }, []);
+
+    const handleCategoryClick = (category: MenuCategory) => {
+        setActiveCategory(category);
+        const target = document.getElementById(toCategorySlug(category));
+        if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    };
+
+    const handleSelectItem = (
+        item: MenuItem,
+        buttonElement: HTMLButtonElement
+    ) => {
+        triggerRef.current = buttonElement;
+        setSelectedItem(item);
+    };
 
     return (
         <section
             id="menu"
-            className="relative z-20 mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32"
+            className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 md:px-10 md:py-24"
         >
-            <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={EDITORIAL_TRANSITION}
-                    className="max-w-xl"
-                >
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-secondary)]">
-                        Menu Pilihan
-                    </p>
-                    <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[var(--text-primary)] md:text-5xl">
-                        Racikan harian dari{" "}
-                        <span className="italic font-normal">bar &amp; dapur.</span>
-                    </h2>
-                </motion.div>
+            <div className="max-w-2xl">
+                <h2 className="font-display text-[30px] leading-[1.15] text-[var(--text-primary)] md:text-[44px]">
+                    Daftar menu
+                </h2>
+                <p className="mt-3 max-w-[65ch] text-sm leading-[1.5] text-[var(--text-secondary)]">
+                    Pilih kategori untuk melompat cepat, atau ketuk nama menu untuk
+                    melihat pilihan panas/dingin dan info alergen. (Data contoh —
+                    menunggu konfirmasi pemilik)
+                </p>
+            </div>
 
-                {/* Category Filter Pills with layoutId */}
-                <div
-                    role="tablist"
-                    aria-label="Filter kategori menu"
-                    className="flex flex-wrap gap-2"
-                >
-                    {FILTER_OPTIONS.map((category) => {
-                        const isActive = activeCategory === category;
+            <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-[220px_1fr] md:gap-12">
+                {/* Sticky Category Navigation */}
+                <aside className="sticky top-[69px] z-20 -mx-5 border-y border-[var(--border-subtle)] bg-[var(--bg-base)] px-5 py-2.5 md:top-24 md:mx-0 md:self-start md:border-y-0 md:bg-transparent md:p-0">
+                    <div
+                        role="tablist"
+                        aria-label="Kategori menu"
+                        className="flex gap-2 overflow-x-auto md:flex-col md:overflow-visible"
+                    >
+                        {MENU_CATEGORIES.map((category) => {
+                            const isActive = activeCategory === category;
+                            return (
+                                <button
+                                    key={category}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={isActive}
+                                    onClick={() => handleCategoryClick(category)}
+                                    className={`relative inline-flex min-h-[44px] shrink-0 items-center rounded-full px-4 py-2 text-left text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] md:w-full ${
+                                        isActive
+                                            ? "text-[var(--on-accent)]"
+                                            : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                                    }`}
+                                >
+                                    {isActive ? (
+                                        <motion.span
+                                            layoutId="activeMenuCategory"
+                                            transition={INDICATOR_TRANSITION}
+                                            className="absolute inset-0 rounded-full bg-[var(--accent)]"
+                                        />
+                                    ) : null}
+                                    <span className="relative z-10">{category}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                </aside>
+
+                {/* Full Menu List (All 12 items always visible) */}
+                <div className="space-y-12">
+                    {MENU_CATEGORIES.map((category) => {
+                        const items = MENU_ITEMS.filter(
+                            (item) => item.category === category
+                        );
                         return (
-                            <button
+                            <div
                                 key={category}
-                                type="button"
-                                role="tab"
-                                aria-selected={isActive}
-                                onClick={() => setActiveCategory(category)}
-                                className={`relative rounded-full px-4 py-2 text-xs font-semibold transition-colors duration-300 md:text-sm ${
-                                    isActive
-                                        ? "text-white"
-                                        : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
-                                }`}
+                                id={toCategorySlug(category)}
+                                className="scroll-mt-36 md:scroll-mt-24"
                             >
-                                {isActive ? (
-                                    <motion.span
-                                        layoutId="activeMenuTab"
-                                        transition={LAYOUT_SPRING}
-                                        className="absolute inset-0 rounded-full bg-[var(--accent-primary)]"
-                                    />
-                                ) : null}
-                                <span className="relative z-10">{category}</span>
-                            </button>
+                                <h3 className="border-b border-[var(--border-control)] pb-2.5 font-display text-2xl text-[var(--text-primary)]">
+                                    {category}
+                                </h3>
+
+                                <ul className="divide-y divide-[var(--border-subtle)]">
+                                    {items.map((item) => (
+                                        <li key={item.id}>
+                                            <button
+                                                type="button"
+                                                onClick={(event) =>
+                                                    handleSelectItem(
+                                                        item,
+                                                        event.currentTarget
+                                                    )
+                                                }
+                                                className="group flex min-h-[44px] w-full flex-col gap-1.5 py-4 text-left transition-colors duration-150 hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                                            >
+                                                <div className="flex items-baseline justify-between gap-4">
+                                                    <span className="text-[18px] leading-[1.35] font-semibold text-[var(--text-primary)] transition-colors duration-150 group-hover:text-[var(--accent)] md:text-[20px]">
+                                                        {item.name}
+                                                    </span>
+                                                    <span className="shrink-0 text-[16px] font-semibold tabular-nums text-[var(--text-primary)] md:text-[18px]">
+                                                        {formatRupiah(item.price)}
+                                                    </span>
+                                                </div>
+                                                <p className="max-w-[65ch] text-sm leading-[1.5] text-[var(--text-secondary)]">
+                                                    {item.description}
+                                                </p>
+                                            </button>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
                         );
                     })}
                 </div>
             </div>
 
-            {/* Menu Grid */}
-            <motion.div
-                layout
-                className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-            >
-                <AnimatePresence mode="popLayout">
-                    {filteredItems.map((item) => (
-                        <motion.div
-                            key={item.id}
-                            layout
-                            initial={{ opacity: 0, scale: 0.96, y: 12 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.96, y: 12 }}
-                            transition={EDITORIAL_TRANSITION}
-                            className="will-change-transform"
-                        >
-                            <TiltCard maxTilt={6} className="h-full">
-                                <button
-                                    type="button"
-                                    onClick={() => setSelectedItem(item)}
-                                    className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-left transition-colors duration-300 hover:bg-[var(--bg-elevated)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
-                                >
-                                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg-elevated)]">
-                                        <Image
-                                            src={item.image}
-                                            alt={item.name}
-                                            fill
-                                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                            className="object-cover transition-transform duration-500 group-hover:scale-105"
-                                        />
-                                        {item.badge ? (
-                                            <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-[var(--bg-surface)]/90 px-3 py-1 text-[11px] font-medium text-[var(--text-primary)] backdrop-blur-md">
-                                                <Sparkles
-                                                    className="h-3 w-3 text-[var(--accent-secondary)]"
-                                                    aria-hidden="true"
-                                                />
-                                                {item.badge}
-                                            </span>
-                                        ) : null}
-                                    </div>
-
-                                    <div className="flex flex-1 flex-col justify-between p-5">
-                                        <div>
-                                            <div className="flex items-start justify-between gap-3">
-                                                <h3 className="font-display text-xl font-semibold text-[var(--text-primary)]">
-                                                    {item.name}
-                                                </h3>
-                                                <span className="shrink-0 font-semibold tabular-nums text-sm text-[var(--accent-primary)]">
-                                                    {formatRupiah(item.price)}
-                                                </span>
-                                            </div>
-                                            <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                                                {item.description}
-                                            </p>
-                                        </div>
-
-                                        <p className="mt-4 text-xs font-medium text-[var(--accent-secondary)]">
-                                            Lihat detail &rarr;
-                                        </p>
-                                    </div>
-                                </button>
-                            </TiltCard>
-                        </motion.div>
-                    ))}
-                </AnimatePresence>
-            </motion.div>
-
             <MenuModal
                 item={selectedItem}
                 onClose={() => setSelectedItem(null)}
+                returnFocusRef={triggerRef}
             />
         </section>
     );

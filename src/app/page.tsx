@@ -1,23 +1,27 @@
 import { Footer } from "@/components/layout/Footer";
+import { MobileBar } from "@/components/layout/MobileBar";
 import { Navbar } from "@/components/layout/Navbar";
-import { AmbientGallery } from "@/components/sections/AmbientGallery";
-import { BentoVibe } from "@/components/sections/BentoVibe";
+import { Ambience } from "@/components/sections/Ambience";
+import { Gallery } from "@/components/sections/Gallery";
 import { Hero } from "@/components/sections/Hero";
 import { MenuSection } from "@/components/sections/MenuSection";
-import { Scene3D } from "@/components/ui/Scene3D";
+import { Visit } from "@/components/sections/Visit";
+import { Scene3DLoader } from "@/components/ui/Scene3DLoader";
 
 export default function HomePage() {
     return (
         <>
-            <Scene3D />
             <Navbar />
             <main className="relative">
                 <Hero />
-                <BentoVibe />
                 <MenuSection />
-                <AmbientGallery />
+                <Ambience />
+                <Gallery />
+                <Visit />
             </main>
             <Footer />
+            <MobileBar />
+            <Scene3DLoader />
         </>
     );
 }
