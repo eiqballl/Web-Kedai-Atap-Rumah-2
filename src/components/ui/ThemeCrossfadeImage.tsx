@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { useTheme } from "@/components/providers/ThemeProvider";
+import { useTheme, type ThemeMode } from "@/components/providers/ThemeProvider";
 
 interface ThemeCrossfadeImageProps {
     daySrc: string;
@@ -12,6 +12,7 @@ interface ThemeCrossfadeImageProps {
     priority?: boolean;
     className?: string;
     imageClassName?: string;
+    forceTheme?: ThemeMode;
 }
 
 export function ThemeCrossfadeImage({
@@ -22,6 +23,7 @@ export function ThemeCrossfadeImage({
     priority = false,
     className = "",
     imageClassName = "object-cover",
+    forceTheme,
 }: ThemeCrossfadeImageProps) {
     const { isNight } = useTheme();
     const [pairReady, setPairReady] = useState(false);
@@ -33,15 +35,26 @@ export function ThemeCrossfadeImage({
         return () => window.clearTimeout(timer);
     }, []);
 
-    const showDay = !isNight;
-    const showNight = isNight;
+    const effectiveNight = forceTheme ? forceTheme === "night" : isNight;
+    const showDay = !effectiveNight;
+    const showNight = effectiveNight;
 
     return (
         <div
             className={`relative overflow-hidden bg-[var(--border-subtle)] ${className}`}
         >
             <div
-                className="theme-layer-day absolute inset-0 will-change-transform"
+                style={
+                    forceTheme
+                        ? {
+                              opacity: showDay ? 1 : 0,
+                              transform: showDay ? "scale(1)" : "scale(1.03)",
+                              transition:
+                                  "opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1)",
+                          }
+                        : undefined
+                }
+                className={`${forceTheme ? "" : "theme-layer-day"} absolute inset-0 will-change-transform`}
                 aria-hidden={!showDay}
             >
                 {(showDay || pairReady) ? (
@@ -58,7 +71,17 @@ export function ThemeCrossfadeImage({
             </div>
 
             <div
-                className="theme-layer-night absolute inset-0 will-change-transform"
+                style={
+                    forceTheme
+                        ? {
+                              opacity: showNight ? 1 : 0,
+                              transform: showNight ? "scale(1)" : "scale(1.03)",
+                              transition:
+                                  "opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1)",
+                          }
+                        : undefined
+                }
+                className={`${forceTheme ? "" : "theme-layer-night"} absolute inset-0 will-change-transform`}
                 aria-hidden={!showNight}
             >
                 {(showNight || pairReady) ? (

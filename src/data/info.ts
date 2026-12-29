@@ -4,6 +4,11 @@ export const CAFE_INFO: CafeInfo = {
     name: "Kedai Atap Rumah 2",
     city: "Samarinda, Kalimantan Timur",
     address: "Jl. Kedondong Dalam No. 18, Samarinda Ulu (Data contoh)",
+    // Koordinat contoh sekitar area Samarinda Ulu
+    coordinates: {
+        lat: -0.4785,
+        lng: 117.1365,
+    },
     mapsUrl: "https://maps.google.com/?q=Samarinda+Ulu+Kalimantan+Timur",
     whatsappNumber: "6281200000000",
     whatsappMessage: "Halo, saya mau reservasi untuk … orang pada …",

@@ -182,7 +182,7 @@ export function CupStage() {
         return () => media.removeEventListener("change", update);
     }, []);
 
-    // Desktop choreography: Hero (0%) -> Ambience (left -28vw, stops at Page 2)
+    // Desktop choreography: Hero (0%) -> Ambience (larger scale at left -28vw, stops at Page 2)
     const desktopX = useTransform(
         smoothProgress,
         SCROLL_STOPS,
@@ -191,7 +191,7 @@ export function CupStage() {
     const desktopScale = useTransform(
         smoothProgress,
         SCROLL_STOPS,
-        [1, 0.82, 0.82]
+        [1, 1.08, 1.08]
     );
     const desktopRotate = useTransform(
         smoothProgress,
@@ -199,16 +199,16 @@ export function CupStage() {
         [0, -8, -8]
     );
 
-    // Mobile choreography: clear opacity & stops at Page 2
+    // Mobile choreography: larger scale & stops at Page 2
     const mobileY = useTransform(
         smoothProgress,
         SCROLL_STOPS,
-        ["0vh", "-22vh", "-22vh"]
+        ["0vh", "-24vh", "-24vh"]
     );
     const mobileScale = useTransform(
         smoothProgress,
         SCROLL_STOPS,
-        [0.62, 0.54, 0.54]
+        [0.62, 0.72, 0.72]
     );
     const mobileRotate = useTransform(
         smoothProgress,

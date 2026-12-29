@@ -95,7 +95,7 @@ export function Navbar() {
                                             <a
                                                 href={link.href}
                                                 onClick={handleCloseNavbar}
-                                                className="inline-flex min-h-[44px] items-center text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+                                                className="inline-flex min-h-[44px] items-center text-[13px] font-medium uppercase tracking-[0.1em] text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current md:text-[14px]"
                                             >
                                                 {link.label}
                                             </a>
@@ -138,7 +138,7 @@ export function Navbar() {
                                 : { opacity: 0, scale: 0.94 }
                         }
                         transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
-                        className="mx-auto flex max-w-5xl justify-end px-4 pt-4 will-change-transform md:px-10 md:pt-5"
+                        className="fixed top-5 right-6 will-change-transform"
                     >
                         <motion.button
                             type="button"
@@ -147,7 +147,7 @@ export function Navbar() {
                             }
                             onClick={handleOpenNavbar}
                             aria-label="Tampilkan navigasi"
-                            className="liquid-glass pointer-events-auto inline-flex min-h-[44px] min-w-[44px] items-center gap-2 rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--sec-hero-text)] transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+                            className="pointer-events-auto inline-flex min-h-[44px] min-w-[44px] items-center gap-2 rounded-full border border-[var(--sec-hero-text)]/15 bg-[var(--sec-hero-accent)]/25 px-4 py-2 text-[13px] font-medium uppercase tracking-[0.1em] text-[var(--sec-hero-text)] backdrop-blur-md transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current md:text-[14px]"
                         >
                             <Menu className="h-4 w-4" aria-hidden="true" />
                             <span className="hidden sm:inline">Menu</span>

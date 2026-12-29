@@ -73,7 +73,7 @@ export function ThemeToggle({ className = "", compact = false }: ThemeToggleProp
             whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
             aria-label={isNight ? "Ganti ke tampilan siang" : "Ganti ke tampilan malam"}
             aria-pressed={isNight}
-            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--sec-hero-bg)]/60 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] backdrop-blur-md transition-opacity duration-150 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${className}`}
+            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--sec-hero-bg)]/60 px-4 py-2 text-[13px] font-medium uppercase tracking-[0.1em] backdrop-blur-md transition-opacity duration-150 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current md:text-[14px] ${className}`}
         >
             <span className="only-day inline-flex items-center gap-2">
                 <Sun className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

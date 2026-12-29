@@ -32,6 +32,64 @@ export function Hero() {
                 <div className="absolute inset-0 bg-[var(--sec-hero-bg)]/80" />
             </div>
 
+            {/* Floating Micro-Elements (z-[12], pointer-events-none) */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-[12] flex items-center justify-center overflow-hidden"
+            >
+                {/* Top-left floating starburst & micro-label */}
+                <motion.div
+                    animate={
+                        shouldReduceMotion
+                            ? undefined
+                            : { y: [-6, 6, -6], rotate: [-6, 6, -6] }
+                    }
+                    transition={
+                        shouldReduceMotion
+                            ? undefined
+                            : { duration: 5.5, repeat: Infinity, ease: "easeInOut" }
+                    }
+                    className="absolute top-[22%] left-[8%] hidden items-center gap-2 rounded-full border border-[var(--border-hairline)] px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] opacity-80 will-change-transform sm:inline-flex md:left-[12%]"
+                >
+                    <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+                    </svg>
+                    <span>EST. SAMARINDA</span>
+                </motion.div>
+
+                {/* Right floating micro-label & starburst */}
+                <motion.div
+                    animate={
+                        shouldReduceMotion
+                            ? undefined
+                            : { y: [6, -6, 6], rotate: [5, -5, 5] }
+                    }
+                    transition={
+                        shouldReduceMotion
+                            ? undefined
+                            : { duration: 6.2, repeat: Infinity, ease: "easeInOut" }
+                    }
+                    className="absolute right-[8%] bottom-[26%] hidden items-center gap-2 rounded-full border border-[var(--border-hairline)] px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] opacity-80 will-change-transform sm:inline-flex md:right-[12%]"
+                >
+                    <span>FRESH BREW</span>
+                    <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+                    </svg>
+                </motion.div>
+            </div>
+
             {/* Top spacer */}
             <div aria-hidden="true" className="relative z-[5] h-4" />
 
@@ -71,7 +129,7 @@ export function Hero() {
                 }}
                 className="relative z-20 mx-auto flex w-full max-w-7xl flex-col items-start gap-6 md:flex-row md:items-end md:justify-between"
             >
-                <p className="max-w-[46ch] text-[15px] leading-[1.6] text-[var(--text-secondary)] md:text-[16px]">
+                <p className="max-w-[46ch] text-base leading-[1.65] text-[var(--text-secondary)] md:text-[18px]">
                     Satu kedai di Samarinda dengan dua suasana: terang di siang hari,
                     hangat saat malam tiba.
                 </p>
@@ -79,7 +137,7 @@ export function Hero() {
                 <motion.a
                     href="#menu"
                     whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-                    className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[var(--sec-hero-accent)] px-6 py-3 text-sm font-semibold text-[var(--sec-hero-on-accent)] transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+                    className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[var(--sec-hero-accent)] px-6 py-3 text-[14px] font-semibold text-[var(--sec-hero-on-accent)] transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
                 >
                     <span>Lihat Menu</span>
                     <ArrowDown

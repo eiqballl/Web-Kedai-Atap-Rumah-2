@@ -18,7 +18,7 @@ export function MobileBar() {
                 <motion.a
                     href="#menu"
                     whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-                    className="flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-semibold tracking-[0.04em] transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sec-menu-accent)]"
+                    className="flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-full text-[12px] font-medium tracking-[0.02em] transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sec-menu-accent)]"
                 >
                     <UtensilsCrossed
                         className="h-4 w-4 text-[var(--sec-menu-accent)]"
@@ -32,7 +32,7 @@ export function MobileBar() {
                     target="_blank"
                     rel="noopener noreferrer"
                     whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-                    className="flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-semibold tracking-[0.04em] transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sec-menu-accent)]"
+                    className="flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-full text-[12px] font-medium tracking-[0.02em] transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sec-menu-accent)]"
                 >
                     <MapPin
                         className="h-4 w-4 text-[var(--sec-menu-accent)]"
@@ -53,7 +53,7 @@ export function MobileBar() {
                     target="_blank"
                     rel="noopener noreferrer"
                     whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-                    className="flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-full bg-[var(--sec-menu-accent)] text-[11px] font-semibold tracking-[0.04em] text-[var(--sec-menu-on-accent)] transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sec-menu-accent)]"
+                    className="flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-full bg-[var(--sec-menu-accent)] text-[12px] font-semibold tracking-[0.02em] text-[var(--sec-menu-on-accent)] transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sec-menu-accent)]"
                 >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     <span>WA</span>

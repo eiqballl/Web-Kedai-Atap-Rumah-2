@@ -45,6 +45,10 @@ export interface CafeInfo {
     name: string;
     city: string;
     address: string;
+    coordinates: {
+        lat: number;
+        lng: number;
+    };
     mapsUrl: string;
     whatsappNumber: string;
     whatsappMessage: string;

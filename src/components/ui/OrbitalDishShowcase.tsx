@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import type { MouseEvent } from "react";
 import Image from "next/image";
 import {
@@ -15,7 +16,10 @@ import type { MenuItem } from "@/types";
 interface OrbitalDishShowcaseProps {
     items: readonly MenuItem[];
     activeItemId: string;
+    modalItemId?: string | null;
+    enableSharedLayout?: boolean;
     onHoverOrSelect: (item: MenuItem) => void;
+    onInteractionChange?: (interacting: boolean) => void;
     onOpenDetail: (item: MenuItem, trigger: HTMLButtonElement) => void;
     variant: "desktop" | "mobile";
 }
@@ -54,15 +58,28 @@ function getCircularOffset(index: number, activeIndex: number, total: number): n
 export function OrbitalDishShowcase({
     items,
     activeItemId,
+    modalItemId = null,
+    enableSharedLayout = false,
     onHoverOrSelect,
+    onInteractionChange,
     onOpenDetail,
     variant,
 }: OrbitalDishShowcaseProps) {
     const shouldReduceMotion = useReducedMotion();
+    const isHoverCooldownRef = useRef(false);
+    const cooldownTimerRef = useRef<number | null>(null);
     const rawTiltX = useMotionValue(0);
     const rawTiltY = useMotionValue(0);
     const tiltX = useSpring(rawTiltX, TILT_SPRING);
     const tiltY = useSpring(rawTiltY, TILT_SPRING);
+
+    useEffect(() => {
+        return () => {
+            if (cooldownTimerRef.current !== null) {
+                window.clearTimeout(cooldownTimerRef.current);
+            }
+        };
+    }, []);
 
     if (items.length === 0) {
         return null;
@@ -97,8 +114,24 @@ export function OrbitalDishShowcase({
         rawTiltY.set(0);
     };
 
+    const handleSecondaryHover = (item: MenuItem) => {
+        if (isHoverCooldownRef.current) {
+            return;
+        }
+        isHoverCooldownRef.current = true;
+        if (cooldownTimerRef.current !== null) {
+            window.clearTimeout(cooldownTimerRef.current);
+        }
+        cooldownTimerRef.current = window.setTimeout(() => {
+            isHoverCooldownRef.current = false;
+        }, 2000);
+        onHoverOrSelect(item);
+    };
+
     return (
         <div
+            onMouseEnter={() => onInteractionChange?.(true)}
+            onMouseLeave={() => onInteractionChange?.(false)}
             className={`relative flex flex-col items-center justify-center ${
                 isDesktop ? "min-h-[520px] w-full" : "w-full overflow-hidden py-4"
             }`}
@@ -161,8 +194,17 @@ export function OrbitalDishShowcase({
                             <motion.button
                                 key={item.id}
                                 type="button"
-                                onMouseEnter={() => onHoverOrSelect(item)}
-                                onFocus={() => onHoverOrSelect(item)}
+                                data-orbital-center={isCenter ? "true" : undefined}
+                                onMouseEnter={() => {
+                                    if (!isCenter) {
+                                        handleSecondaryHover(item);
+                                    }
+                                }}
+                                onFocus={() => {
+                                    if (!isCenter) {
+                                        onHoverOrSelect(item);
+                                    }
+                                }}
                                 onMouseMove={isCenter ? handleCenterPointerMove : undefined}
                                 onMouseLeave={isCenter ? handleCenterPointerLeave : undefined}
                                 onClick={(event) => {
@@ -238,14 +280,31 @@ export function OrbitalDishShowcase({
                                 } ${isDesktop ? "h-56 w-56" : "h-36 w-36"}`}
                             >
                                 <div className="relative h-full w-full overflow-hidden rounded-full">
-                                    {item.image ? (
-                                        <Image
-                                            src={item.image}
-                                            alt={item.name}
-                                            fill
-                                            sizes={isDesktop ? "224px" : "144px"}
-                                            className="aspect-square object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
-                                        />
+                                    {item.image &&
+                                    !(enableSharedLayout && modalItemId === item.id) ? (
+                                        <motion.div
+                                            layoutId={
+                                                enableSharedLayout && !shouldReduceMotion
+                                                    ? `dish-photo-${item.id}`
+                                                    : undefined
+                                            }
+                                            transition={{
+                                                type: "spring",
+                                                stiffness: 260,
+                                                damping: 28,
+                                                mass: 0.9,
+                                            }}
+                                            style={{ borderRadius: "9999px" }}
+                                            className="relative h-full w-full overflow-hidden"
+                                        >
+                                            <Image
+                                                src={item.image}
+                                                alt={item.name}
+                                                fill
+                                                sizes={isDesktop ? "224px" : "144px"}
+                                                className="aspect-square object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
+                                            />
+                                        </motion.div>
                                     ) : null}
                                 </div>
                             </motion.button>
@@ -263,7 +322,7 @@ export function OrbitalDishShowcase({
                         animate={{ opacity: 1, y: 0 }}
                         exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
                         transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
-                        className="font-display text-lg font-semibold tracking-tight md:text-xl"
+                        className="font-sans text-xl font-semibold tracking-tight md:text-[22px]"
                     >
                         {activeItem.name}
                     </motion.p>
