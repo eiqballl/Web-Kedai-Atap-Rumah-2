@@ -21,3 +21,20 @@ export const MODAL_TRANSITION: Transition = {
     duration: MODAL_DURATION,
     ease: EDITORIAL_EASE,
 };
+
+export const MODAL_SPRING: Transition = {
+    type: "spring",
+    stiffness: 320,
+    damping: 28,
+    mass: 0.8,
+};
+
+export const HERO_ZOOM_TRANSITION: Transition = {
+    duration: 0.75,
+    ease: EDITORIAL_EASE,
+};
+
+export const HERO_LINE_TRANSITION: Transition = {
+    duration: 0.45,
+    ease: EDITORIAL_EASE,
+};

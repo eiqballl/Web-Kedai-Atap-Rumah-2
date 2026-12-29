@@ -12,9 +12,10 @@ Instruksi wajib bagi AI coding agent untuk proyek **Kedai Atap Rumah 2**.
 * Next.js (App Router, `src/`) + TypeScript (strict, tanpa `any`)
 * Tailwind CSS (token warna via CSS Variables di `globals.css`)
 * Framer Motion (`framer-motion`)
+* Three.js (`three`, `@react-three/fiber`, `@react-three/drei`) untuk `Scene3D`
 * Lucide React (`lucide-react`)
 * Font: `Young Serif` & `Plus Jakarta Sans` via `next/font/google`
-* Jangan menambah dependensi tanpa persetujuan (kecuali React Three Fiber/Three.js jika sudah dipakai untuk `Scene3D`).
+* Jangan menambah dependensi lain tanpa persetujuan.
 
 ## 2. Struktur Folder
 ```text

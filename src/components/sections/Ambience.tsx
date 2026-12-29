@@ -1,7 +1,16 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { ThemeCrossfadeImage } from "@/components/ui/ThemeCrossfadeImage";
 import { CAFE_INFO } from "@/data/info";
+import { THEME_TRANSITION } from "@/lib/motion";
+
+const ROOF_CLOSED_CLIP = "polygon(50% 82%, 50% 82%, 50% 82%, 50% 82%, 50% 82%)";
+const ROOF_OPEN_CLIP = "polygon(0% 0%, 100% 0%, 100% 100%, 50% 100%, 0% 100%)";
 
 export function Ambience() {
+    const shouldReduceMotion = useReducedMotion();
+
     return (
         <section
             id="suasana"
@@ -15,7 +24,17 @@ export function Ambience() {
 
             <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
                 <div className="lg:col-span-7">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px]">
+                    <motion.div
+                        initial={
+                            shouldReduceMotion
+                                ? false
+                                : { clipPath: ROOF_CLOSED_CLIP, opacity: 0.7 }
+                        }
+                        whileInView={{ clipPath: ROOF_OPEN_CLIP, opacity: 1 }}
+                        viewport={{ once: true, amount: 0.25 }}
+                        transition={THEME_TRANSITION}
+                        className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px]"
+                    >
                         <ThemeCrossfadeImage
                             daySrc={CAFE_INFO.ambiencePhoto.daySrc}
                             nightSrc={CAFE_INFO.ambiencePhoto.nightSrc}
@@ -23,7 +42,7 @@ export function Ambience() {
                             sizes="(max-width: 1024px) 100vw, 58vw"
                             className="h-full w-full"
                         />
-                    </div>
+                    </motion.div>
                     {CAFE_INFO.ambiencePhoto.isExample ? (
                         <p className="mt-2.5 text-sm text-[var(--text-secondary)]">
                             Contoh foto suasana siang dan malam — akan diganti foto asli kedai.

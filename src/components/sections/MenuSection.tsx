@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { MENU_CATEGORIES, MENU_ITEMS } from "@/data/menu";
 import { MenuModal } from "@/components/ui/MenuModal";
@@ -156,19 +157,33 @@ export function MenuSection() {
                                                         event.currentTarget
                                                     )
                                                 }
-                                                className="group flex min-h-[44px] w-full flex-col gap-1.5 py-4 text-left transition-colors duration-150 hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                                                className="group flex min-h-[44px] w-full items-start gap-4 py-4 text-left transition-colors duration-150 hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                                             >
-                                                <div className="flex items-baseline justify-between gap-4">
-                                                    <span className="text-[18px] leading-[1.35] font-semibold text-[var(--text-primary)] transition-colors duration-150 group-hover:text-[var(--accent)] md:text-[20px]">
-                                                        {item.name}
-                                                    </span>
-                                                    <span className="shrink-0 text-[16px] font-semibold tabular-nums text-[var(--text-primary)] md:text-[18px]">
-                                                        {formatRupiah(item.price)}
-                                                    </span>
+                                                {item.image ? (
+                                                    <div className="relative mt-0.5 h-16 w-16 shrink-0 overflow-hidden rounded-[4px] bg-[var(--border-subtle)]">
+                                                        <Image
+                                                            src={item.image}
+                                                            alt={item.name}
+                                                            fill
+                                                            sizes="64px"
+                                                            className="object-cover transition-transform duration-150 group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-visible:scale-100"
+                                                        />
+                                                    </div>
+                                                ) : null}
+
+                                                <div className="min-w-0 flex-1">
+                                                    <div className="flex items-baseline justify-between gap-4">
+                                                        <span className="text-[18px] leading-[1.35] font-semibold text-[var(--text-primary)] transition-colors duration-150 group-hover:text-[var(--accent)] md:text-[20px]">
+                                                            {item.name}
+                                                        </span>
+                                                        <span className="shrink-0 text-[16px] font-semibold tabular-nums text-[var(--text-primary)] md:text-[18px]">
+                                                            {formatRupiah(item.price)}
+                                                        </span>
+                                                    </div>
+                                                    <p className="mt-1.5 max-w-[65ch] text-sm leading-[1.5] text-[var(--text-secondary)]">
+                                                        {item.description}
+                                                    </p>
                                                 </div>
-                                                <p className="max-w-[65ch] text-sm leading-[1.5] text-[var(--text-secondary)]">
-                                                    {item.description}
-                                                </p>
                                             </button>
                                         </li>
                                     ))}

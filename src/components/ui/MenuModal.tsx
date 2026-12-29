@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import type { RefObject } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
-import { MODAL_TRANSITION } from "@/lib/motion";
+import { MODAL_SPRING, MODAL_TRANSITION } from "@/lib/motion";
 import type { MenuItem } from "@/types";
 
 interface MenuModalProps {
@@ -26,6 +26,7 @@ export function MenuModal({ item, onClose, returnFocusRef }: MenuModalProps) {
     const dialogRef = useRef<HTMLDivElement>(null);
     const closeButtonRef = useRef<HTMLButtonElement>(null);
     const pushedHistoryRef = useRef(false);
+    const shouldReduceMotion = useReducedMotion();
 
     const handleClose = useCallback(() => {
         if (pushedHistoryRef.current) {
@@ -111,10 +112,18 @@ export function MenuModal({ item, onClose, returnFocusRef }: MenuModalProps) {
 
                     <motion.div
                         ref={dialogRef}
-                        initial={{ opacity: 0, y: 24 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 20 }}
-                        transition={MODAL_TRANSITION}
+                        initial={
+                            shouldReduceMotion
+                                ? { opacity: 0 }
+                                : { opacity: 0, y: 40, scale: 0.96 }
+                        }
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={
+                            shouldReduceMotion
+                                ? { opacity: 0 }
+                                : { opacity: 0, y: 32, scale: 0.96 }
+                        }
+                        transition={shouldReduceMotion ? MODAL_TRANSITION : MODAL_SPRING}
                         className="pb-safe relative z-10 w-full max-w-lg rounded-t-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-2xl will-change-transform sm:rounded-2xl sm:p-7"
                     >
                         <div className="flex items-start justify-between gap-4">

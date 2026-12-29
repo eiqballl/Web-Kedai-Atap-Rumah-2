@@ -3,7 +3,7 @@
 import { Component, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import dynamic from "next/dynamic";
-import { StaticCoffeeCup } from "@/components/ui/Scene3D";
+import { StaticCoffeeCup } from "@/components/ui/StaticCoffeeCup";
 
 const DynamicScene3D = dynamic(
     () => import("@/components/ui/Scene3D").then((mod) => mod.Scene3D),
@@ -12,6 +12,18 @@ const DynamicScene3D = dynamic(
         loading: () => null,
     }
 );
+
+function hasWebGLSupport(): boolean {
+    try {
+        const canvas = document.createElement("canvas");
+        return Boolean(
+            window.WebGLRenderingContext &&
+                (canvas.getContext("webgl2") || canvas.getContext("webgl"))
+        );
+    } catch {
+        return false;
+    }
+}
 
 interface ErrorBoundaryState {
     hasError: boolean;
@@ -28,7 +40,7 @@ class SceneErrorBoundary extends Component<
     }
 
     componentDidCatch() {
-        // Keep page intact with static fallback if 3D fails to load.
+        // Keep page intact with static fallback if WebGL/3D fails.
     }
 
     render() {
@@ -36,7 +48,7 @@ class SceneErrorBoundary extends Component<
             return (
                 <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-24 right-5 z-10 h-24 w-24 md:top-28 md:right-12 md:h-40 md:w-40"
+                    className="pointer-events-none absolute top-[38svh] left-1/2 z-10 h-24 w-24 -translate-x-1/2 -translate-y-1/2 md:top-[46svh] md:h-36 md:w-36"
                 >
                     <StaticCoffeeCup className="h-full w-full" />
                 </div>
@@ -48,9 +60,13 @@ class SceneErrorBoundary extends Component<
 
 export function Scene3DLoader() {
     const [mounted, setMounted] = useState(false);
+    const [webglFailed, setWebglFailed] = useState(false);
 
     useEffect(() => {
         const timer = window.setTimeout(() => {
+            if (!hasWebGLSupport()) {
+                setWebglFailed(true);
+            }
             setMounted(true);
         }, 0);
         return () => window.clearTimeout(timer);
@@ -60,9 +76,20 @@ export function Scene3DLoader() {
         return null;
     }
 
+    if (webglFailed) {
+        return (
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-[38svh] left-1/2 z-10 h-24 w-24 -translate-x-1/2 -translate-y-1/2 md:top-[46svh] md:h-36 md:w-36"
+            >
+                <StaticCoffeeCup className="h-full w-full" />
+            </div>
+        );
+    }
+
     return (
         <SceneErrorBoundary>
-            <DynamicScene3D />
+            <DynamicScene3D onWebGLFail={() => setWebglFailed(true)} />
         </SceneErrorBoundary>
     );
 }

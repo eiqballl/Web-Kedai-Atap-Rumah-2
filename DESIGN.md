@@ -64,16 +64,19 @@ Gerak dipakai untuk menunjukkan perubahan, bukan menghias.
 
 | Momen | Perilaku | Durasi |
 | :--- | :--- | :--- |
-| Ganti tema | Warna berubah; foto *crossfade* + *scale* `1.03` → `1` | 600ms |
-| *Hero* → *Menu* | Cangkir mengikuti *scroll*: mengecil, berputar, memudar | mengikuti *scroll* |
-| Indikator kategori | Bergeser (`layoutId`) | 250ms |
-| Modal | Muncul dari item yang dipilih / *bottom sheet* di ponsel | 250ms |
-| *Hover* & fokus | Perubahan warna saja | 150ms |
+| Pembuka Hero | Foto zoom `1.06` → `1`, judul muncul per baris, disusul tombol | ≤ 1,2 detik |
+| Hero *scroll* | Parallax halus pada foto *Hero* | mengikuti *scroll* |
+| Objek 3D (*Hero* → *Menu*) | Cangkir prosedural *low-poly* bertengger di puncak garis atap dan melayang pelan; di desktop mengikuti kursor maks `±8°`; saat *scroll* ke menu berputar ~`180°`, mengecil, lalu memudar sebelum daftar menu | mengikuti *scroll* |
+| Indikator kategori | Bergeser (`layoutId`) mengikuti posisi *scroll* | 250ms |
+| Item menu (*hover* / fokus) | Foto item membesar `1.05` | 150ms |
+| Modal | Muncul dari bawah dengan *spring* halus dan animasi saat ditutup | *spring* |
+| Suasana | Foto besar terbuka mengikuti bentuk garis atap, sekali saja | 600ms |
+| Ganti tema | Warna menyebar melingkar dari tombol Siang/Malam (View Transitions API, fallback *crossfade*); foto *crossfade* + *scale* `1.03` → `1` | 600ms |
 
 * **Easing:** `[0.22, 1, 0.36, 1]`.
-* Animasikan `transform` dan `opacity`. Pengecualian: transisi warna tema.
-* Tidak ada *fade-up* per *section*, *tilt*, *marquee*, atau *scroll-jacking*.
-* `<MotionConfig reducedMotion="user">` tetap dipakai, tetapi tidak mematikan nilai dari `useScroll`. Parallax dan 3D harus dicek dengan `useReducedMotion()`, transisi CSS dengan `@media (prefers-reduced-motion)`.
+* Animasi utama hanya memakai `transform` dan `opacity` (kecuali efek pembuka foto *Suasana* dan pergantian tema).
+* Tidak ada *marquee*, *scroll-jacking*, atau *fade-up* berulang di setiap *section*.
+* `<MotionConfig reducedMotion="user">` tetap dipakai, tetapi tidak mematikan nilai dari `useScroll`. Cangkir 3D diam (gambar cadangan), tanpa parallax, zoom, atau efek melingkar saat `prefers-reduced-motion` aktif (dicek dengan `useReducedMotion()`, dan transisi CSS dengan `@media (prefers-reduced-motion)`).
 
 ## 6. Perilaku UX
 * **Tanpa kedipan tema:** pasang `data-theme` lewat skrip *inline* di `<head>` sebelum render pertama.
