@@ -1,93 +1,56 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, MapPin } from "lucide-react";
 import { ThemeCrossfadeImage } from "@/components/ui/ThemeCrossfadeImage";
 import { CAFE_INFO } from "@/data/info";
 import { HERO_LINE_TRANSITION } from "@/lib/motion";
+import { getOpeningStatusWita, type OpeningStatus } from "@/lib/time";
 
 export function Hero() {
     const shouldReduceMotion = useReducedMotion();
+    const [openingStatus, setOpeningStatus] = useState<OpeningStatus | null>(null);
+
+    useEffect(() => {
+        const updateStatus = () => {
+            setOpeningStatus(getOpeningStatusWita(CAFE_INFO.schedule));
+        };
+        updateStatus();
+        const timer = window.setInterval(updateStatus, 60_000);
+        return () => window.clearInterval(timer);
+    }, []);
 
     return (
         <section
             id="top"
             className="section-block relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[var(--sec-hero-bg)] px-4 pt-24 pb-24 text-[var(--sec-hero-text)] md:px-10 md:pt-28 md:pb-12"
         >
-            {/* Subtle Transparent Cafe Photo Background + Color Overlay (z-0) */}
+            {/* Full-Visibility Cafe Photo Background + Targeted Contrast Gradients Behind Text (z-0) */}
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
             >
-                <div className="h-full w-full opacity-25 mix-blend-multiply">
-                    <ThemeCrossfadeImage
-                        daySrc={CAFE_INFO.heroPhoto.daySrc}
-                        nightSrc={CAFE_INFO.heroPhoto.nightSrc}
-                        alt={CAFE_INFO.heroPhoto.alt}
-                        sizes="100vw"
-                        priority
-                        className="h-full w-full"
-                    />
-                </div>
-                <div className="absolute inset-0 bg-[var(--sec-hero-bg)]/80" />
-            </div>
-
-            {/* Floating Micro-Elements (z-[12], pointer-events-none) */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-[12] flex items-center justify-center overflow-hidden"
-            >
-                {/* Top-left floating starburst & micro-label */}
-                <motion.div
-                    animate={
-                        shouldReduceMotion
-                            ? undefined
-                            : { y: [-6, 6, -6], rotate: [-6, 6, -6] }
-                    }
-                    transition={
-                        shouldReduceMotion
-                            ? undefined
-                            : { duration: 5.5, repeat: Infinity, ease: "easeInOut" }
-                    }
-                    className="absolute top-[22%] left-[8%] hidden items-center gap-2 rounded-full border border-[var(--border-hairline)] px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] opacity-80 will-change-transform sm:inline-flex md:left-[12%]"
-                >
-                    <svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        aria-hidden="true"
-                    >
-                        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
-                    </svg>
-                    <span>EST. SAMARINDA</span>
-                </motion.div>
-
-                {/* Right floating micro-label & starburst */}
-                <motion.div
-                    animate={
-                        shouldReduceMotion
-                            ? undefined
-                            : { y: [6, -6, 6], rotate: [5, -5, 5] }
-                    }
-                    transition={
-                        shouldReduceMotion
-                            ? undefined
-                            : { duration: 6.2, repeat: Infinity, ease: "easeInOut" }
-                    }
-                    className="absolute right-[8%] bottom-[26%] hidden items-center gap-2 rounded-full border border-[var(--border-hairline)] px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] opacity-80 will-change-transform sm:inline-flex md:right-[12%]"
-                >
-                    <span>FRESH BREW</span>
-                    <svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        aria-hidden="true"
-                    >
-                        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
-                    </svg>
-                </motion.div>
+                <ThemeCrossfadeImage
+                    daySrc={CAFE_INFO.heroPhoto.daySrc}
+                    nightSrc={CAFE_INFO.heroPhoto.nightSrc}
+                    alt={CAFE_INFO.heroPhoto.alt}
+                    sizes="100vw"
+                    priority
+                    className="h-full w-full"
+                />
+                {/* Soft top scrim for navbar legibility */}
+                <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#1C1613]/45 to-transparent" />
+                {/* Soft radial scrim behind center display title */}
+                <div
+                    className="absolute inset-0"
+                    style={{
+                        background:
+                            "radial-gradient(ellipse 75% 42% at 50% 48%, rgba(28, 22, 19, 0.52) 0%, rgba(28, 22, 19, 0) 72%)",
+                    }}
+                />
+                {/* Bottom scrim behind status, subtitle, and CTAs for WCAG AA contrast */}
+                <div className="absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-[#1C1613]/88 via-[#1C1613]/52 to-transparent" />
             </div>
 
             {/* Top spacer */}
@@ -119,7 +82,7 @@ export function Hero() {
                 </motion.span>
             </h1>
 
-            {/* Bottom-Left Short Subtitle + Single Primary CTA (z-20, above cup) */}
+            {/* Bottom Content: Status Buka, Subtitle, and Primary + Secondary CTAs (z-20, above cup) */}
             <motion.div
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -129,22 +92,56 @@ export function Hero() {
                 }}
                 className="relative z-20 mx-auto flex w-full max-w-7xl flex-col items-start gap-6 md:flex-row md:items-end md:justify-between"
             >
-                <p className="max-w-[46ch] text-base leading-[1.65] text-[var(--text-secondary)] md:text-[18px]">
-                    Satu kedai di Samarinda dengan dua suasana: terang di siang hari,
-                    hangat saat malam tiba.
-                </p>
+                <div className="flex flex-col items-start gap-3">
+                    <div className="min-h-[32px]">
+                        {openingStatus ? (
+                            <span
+                                aria-live="polite"
+                                className="inline-flex items-center gap-2 rounded-full border border-[var(--sec-hero-text)]/25 bg-[#1C1613]/60 px-3.5 py-1 text-[12px] font-medium tracking-[0.04em] text-[var(--sec-hero-text)] backdrop-blur-sm md:text-[13px]"
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    className={`h-2 w-2 shrink-0 rounded-full ${
+                                        openingStatus.isOpen
+                                            ? "bg-[var(--status-open)]"
+                                            : "bg-[var(--status-closed)]"
+                                    }`}
+                                />
+                                <span>{openingStatus.label} WITA</span>
+                            </span>
+                        ) : null}
+                    </div>
 
-                <motion.a
-                    href="#menu"
-                    whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-                    className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[var(--sec-hero-accent)] px-6 py-3 text-[14px] font-semibold text-[var(--sec-hero-on-accent)] transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
-                >
-                    <span>Lihat Menu</span>
-                    <ArrowDown
-                        className="h-4 w-4 transition-transform duration-150 group-hover:translate-y-0.5 motion-reduce:transform-none"
-                        aria-hidden="true"
-                    />
-                </motion.a>
+                    <p className="max-w-[46ch] text-base leading-[1.65] text-[var(--sec-hero-text)]/90 md:text-[18px]">
+                        Satu kedai di Samarinda dengan dua suasana: terang di siang hari,
+                        hangat saat malam tiba.
+                    </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                    <motion.a
+                        href="#menu"
+                        whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                        className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[var(--sec-hero-accent)] px-6 py-3 text-[14px] font-semibold text-[var(--sec-hero-on-accent)] transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+                    >
+                        <span>Lihat menu</span>
+                        <ArrowDown
+                            className="h-4 w-4 transition-transform duration-150 group-hover:translate-y-0.5 motion-reduce:transform-none"
+                            aria-hidden="true"
+                        />
+                    </motion.a>
+
+                    <motion.a
+                        href={CAFE_INFO.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                        className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-[var(--sec-hero-text)]/40 bg-[#1C1613]/55 px-5 py-3 text-[14px] font-semibold text-[var(--sec-hero-text)] backdrop-blur-sm transition-colors duration-150 hover:bg-[#1C1613]/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+                    >
+                        <MapPin className="h-4 w-4" aria-hidden="true" />
+                        <span>Petunjuk arah</span>
+                    </motion.a>
+                </div>
             </motion.div>
         </section>
     );
