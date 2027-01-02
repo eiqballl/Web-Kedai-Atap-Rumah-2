@@ -41,8 +41,8 @@ export function Footer() {
                             {CAFE_INFO.name}
                         </h2>
                         <p className="mt-3 max-w-xl text-[15px] leading-[1.65] text-white/85 md:text-base">
-                            Dari seduhan kopi harian hingga suasana malam yang hangat di
-                            Samarinda.
+                            Lihat suasana siang atau malam, cek menu, lalu kirim pesan
+                            WhatsApp untuk reservasi.
                         </p>
 
                         <motion.a
@@ -50,7 +50,7 @@ export function Footer() {
                             target="_blank"
                             rel="noopener noreferrer"
                             whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-                            className="mt-7 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/80 px-7 py-2.5 text-sm font-medium text-white backdrop-blur-sm transition-colors duration-200 hover:bg-white hover:text-[#1A120E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                            className="mt-7 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/80 px-7 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-white hover:text-[#1A120E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                         >
                             <span>Reservasi Sekarang</span>
                             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -67,8 +67,8 @@ export function Footer() {
                                 {CAFE_INFO.name}
                             </p>
                             <p className="mt-3 max-w-[36ch] text-[14px] leading-[1.65] text-white/70 md:text-[15px]">
-                                Ruang seduh di {CAFE_INFO.city} dengan dua suasana:
-                                terang di siang hari dan hangat saat malam tiba.
+                                Etalase dan menu digital Kedai Atap Rumah 2 di{" "}
+                                {CAFE_INFO.city}, dengan tampilan siang dan malam.
                             </p>
                             <p className="mt-3 text-[13px] text-white/55">
                                 Portofolio konsep redesign, bukan situs resmi.
@@ -86,7 +86,7 @@ export function Footer() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label="WhatsApp Kedai Atap Rumah 2"
-                                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition-opacity duration-150 hover:opacity-100 hover:border-white/40 hover:text-white"
+                                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/80 transition-opacity duration-150 hover:opacity-100 hover:border-white/40 hover:text-white"
                                 >
                                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                                 </a>
@@ -95,7 +95,7 @@ export function Footer() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label="Google Maps Kedai Atap Rumah 2"
-                                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition-opacity duration-150 hover:opacity-100 hover:border-white/40 hover:text-white"
+                                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/80 transition-opacity duration-150 hover:opacity-100 hover:border-white/40 hover:text-white"
                                 >
                                     <MapPin className="h-4 w-4" aria-hidden="true" />
                                 </a>

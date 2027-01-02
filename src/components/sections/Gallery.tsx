@@ -168,12 +168,9 @@ export function Gallery() {
             {/* Compact Header */}
             <div className="relative z-20 mx-auto w-full max-w-7xl px-4 md:px-10">
                 <div className="mb-2 max-w-xl">
-                    <p className="type-eyebrow text-[var(--text-eyebrow)]">
-                        Galeri Suasana · Data Contoh
-                    </p>
-                    <h2 className="type-h2 mt-3">Sudut ruang.</h2>
-                    <p className="mt-3 max-w-[46ch] text-base leading-[1.65] text-[var(--text-secondary)] md:text-[17px]">
-                        Potret sudut kedai dari cahaya pagi hingga lampu malam menyala.
+                    <h2 className="type-h2">Sudut ruang.</h2>
+                    <p className="mt-2 max-w-[46ch] text-base leading-[1.65] text-[var(--text-secondary)] md:text-[17px]">
+                        Data contoh: potret sudut kedai dari cahaya pagi hingga lampu malam menyala.
                     </p>
                 </div>
             </div>

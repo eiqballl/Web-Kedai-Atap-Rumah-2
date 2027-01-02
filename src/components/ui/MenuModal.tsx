@@ -132,7 +132,7 @@ export function MenuModal({ item, onClose, returnFocusRef }: MenuModalProps) {
                         exit={{ opacity: 0, transition: { duration: 0.2 } }}
                         transition={MODAL_TRANSITION}
                         onClick={handleClose}
-                        className="fixed inset-0 z-[60] bg-[var(--sec-gallery-bg)]/70 backdrop-blur-[2px]"
+                        className="fixed inset-0 z-[60] bg-[var(--sec-gallery-bg)]/70"
                     />
 
                     {/* Right-Side Drawer (half page on md+) */}
@@ -205,7 +205,7 @@ export function MenuModal({ item, onClose, returnFocusRef }: MenuModalProps) {
                             whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
                             onClick={handleClose}
                             aria-label="Tutup detail menu"
-                            className="absolute top-4 right-4 z-[80] inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--sec-menu-bg)]/90 text-[var(--sec-menu-text)] backdrop-blur-md transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sec-menu-accent)]"
+                            className="absolute top-4 right-4 z-[80] inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--sec-menu-bg)] text-[var(--sec-menu-text)] transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sec-menu-accent)]"
                         >
                             <X className="h-5 w-5" aria-hidden="true" />
                         </motion.button>
@@ -328,7 +328,7 @@ export function MenuModal({ item, onClose, returnFocusRef }: MenuModalProps) {
                                     }}
                                     className="mt-auto pt-8 text-[13px] text-[var(--text-eyebrow)] md:text-[14px]"
                                 >
-                                    Data contoh — detail menu menunggu konfirmasi pemilik.
+                                    Data contoh: detail menu menunggu konfirmasi pemilik.
                                 </motion.p>
                             ) : null}
                         </div>

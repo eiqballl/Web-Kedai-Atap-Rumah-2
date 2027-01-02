@@ -21,7 +21,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-    title: "Kedai Atap Rumah 2 — Etalase & Menu Digital",
+    title: "Kedai Atap Rumah 2: Etalase & Menu Digital",
     description:
         "Satu kedai, dua suasana di Samarinda. Lihat tampilan siang dan malam, daftar menu lengkap, jam buka WITA, dan petunjuk arah ke Kedai Atap Rumah 2.",
 };

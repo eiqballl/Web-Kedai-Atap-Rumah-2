@@ -2,17 +2,15 @@
 
 import { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
     ArrowUpRight,
     Check,
-    ChevronDown,
     Copy,
     MapPin,
     MessageCircle,
 } from "lucide-react";
 import { CAFE_INFO, getWhatsAppReservationUrl } from "@/data/info";
-import { EDITORIAL_EASE } from "@/lib/motion";
 import { getOpeningStatusWita } from "@/lib/time";
 
 const LocationMap = dynamic(
@@ -28,41 +26,12 @@ const LocationMap = dynamic(
     }
 );
 
-interface QuickFaqItem {
-    id: string;
-    question: string;
-    answer: string;
-}
-
-const QUICK_FAQS: readonly QuickFaqItem[] = [
-    {
-        id: "faq-wifi",
-        question: "Ada stopkontak & WiFi?",
-        answer: "Tersedia WiFi gratis dan stopkontak di beberapa sudut meja untuk bekerja atau belajar.",
-    },
-    {
-        id: "faq-seating",
-        question: "Area indoor & outdoor?",
-        answer: "Tersedia area dalam ruangan ber-AC dan area teras terbuka untuk suasana sore hingga malam.",
-    },
-    {
-        id: "faq-group",
-        question: "Reservasi rombongan?",
-        answer: "Bisa langsung pesan meja terlebih dahulu lewat tombol WhatsApp sebelum datang bersama rombongan.",
-    },
-] as const;
-
 export function Visit() {
     const whatsappUrl = getWhatsAppReservationUrl();
     const shouldReduceMotion = useReducedMotion();
     const status = useMemo(() => getOpeningStatusWita(CAFE_INFO.schedule), []);
     const weekdayHours = CAFE_INFO.schedule[0];
-    const [openFaqId, setOpenFaqId] = useState<string | null>(null);
     const [copied, setCopied] = useState(false);
-
-    const handleToggleFaq = (id: string) => {
-        setOpenFaqId((prev) => (prev === id ? null : id));
-    };
 
     const handleCopyAddress = async () => {
         try {
@@ -77,53 +46,13 @@ export function Visit() {
     return (
         <section
             id="kunjungi"
-            style={{
-                background:
-                    "radial-gradient(circle at 78% 36%, var(--sec-visit-bg) 0%, var(--sec-visit-bg-edge) 100%)",
-            }}
-            className="section-block relative z-0 flex min-h-[85svh] w-full flex-col justify-between overflow-x-clip px-4 py-24 text-[var(--sec-visit-text)] md:px-10 md:py-32"
+            className="section-block relative z-0 flex min-h-[85svh] w-full flex-col justify-between overflow-x-clip bg-[var(--sec-visit-bg)] px-4 py-24 text-[var(--sec-visit-text)] md:px-10 md:py-32"
         >
-            {/* Layer 1: Ambient Radial Glows (top-left headline & behind right map) */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-20 -left-20 z-0 h-80 w-80 rounded-full bg-[var(--sec-visit-accent)] opacity-[0.12] blur-3xl"
-            />
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-[18%] right-[6%] z-0 h-96 w-96 rounded-full bg-[var(--sec-visit-accent)] opacity-[0.18] blur-3xl"
-            />
-
-            {/* Layer 2: Subtle Surface Grain Texture */}
-            <svg
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-[0.04]"
-            >
-                <filter id="visit-grain">
-                    <feTurbulence
-                        type="fractalNoise"
-                        baseFrequency="0.8"
-                        numOctaves="3"
-                        stitchTiles="stitch"
-                    />
-                </filter>
-                <rect width="100%" height="100%" filter="url(#visit-grain)" />
-            </svg>
-
-            {/* Layer 3: Faint Watermarked Display Hint */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-10 z-0 flex justify-center overflow-hidden select-none"
-            >
-                <span className="whitespace-nowrap font-display text-[clamp(5rem,16vw,14rem)] leading-none font-bold tracking-[-0.04em] uppercase opacity-[0.03]">
-                    SAMARINDA
-                </span>
-            </div>
-
             {/* Top 2-Column Balanced Grid */}
             <div className="relative z-20 mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-                {/* Left Column (7 cols): Live Status + Headline + Glass FAQ Pills */}
+                {/* Left Column (7 cols): Live Status + Headline */}
                 <div className="lg:col-span-7">
-                    <div className="type-eyebrow inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.06] px-4 py-2 backdrop-blur-md tabular-nums">
+                    <div className="inline-flex items-center gap-2 text-[13px] font-medium text-[var(--text-secondary)] tabular-nums md:text-[14px]">
                         <span
                             aria-hidden="true"
                             className="h-2 w-2 rounded-full"
@@ -137,75 +66,11 @@ export function Visit() {
                     </div>
 
                     <h2 className="type-h2 mt-6">Mampir hari ini.</h2>
-
-                    <div className="mt-8 grid grid-cols-1 gap-3 md:max-w-xl">
-                        {QUICK_FAQS.map((faq) => {
-                            const isOpen = openFaqId === faq.id;
-                            return (
-                                <div
-                                    key={faq.id}
-                                    className="rounded-2xl border border-white/[0.14] bg-white/[0.06] backdrop-blur-md transition-colors duration-150 hover:bg-white/[0.11]"
-                                >
-                                    <button
-                                        type="button"
-                                        aria-expanded={isOpen}
-                                        onClick={() => handleToggleFaq(faq.id)}
-                                        className="flex min-h-[48px] w-full items-center justify-between gap-4 rounded-2xl px-5 py-3.5 text-left text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
-                                    >
-                                        <span>{faq.question}</span>
-                                        <motion.span
-                                            animate={
-                                                shouldReduceMotion
-                                                    ? undefined
-                                                    : { rotate: isOpen ? 180 : 0 }
-                                            }
-                                            transition={{
-                                                duration: 0.2,
-                                                ease: EDITORIAL_EASE,
-                                            }}
-                                            className="shrink-0 will-change-transform"
-                                        >
-                                            <ChevronDown
-                                                className="h-4 w-4 opacity-80"
-                                                aria-hidden="true"
-                                            />
-                                        </motion.span>
-                                    </button>
-
-                                    <AnimatePresence initial={false}>
-                                        {isOpen ? (
-                                            <motion.div
-                                                key={`${faq.id}-answer`}
-                                                initial={
-                                                    shouldReduceMotion
-                                                        ? { opacity: 0 }
-                                                        : { opacity: 0, y: -6 }
-                                                }
-                                                animate={{ opacity: 1, y: 0 }}
-                                                exit={
-                                                    shouldReduceMotion
-                                                        ? { opacity: 0 }
-                                                        : { opacity: 0, y: -4 }
-                                                }
-                                                transition={{
-                                                    duration: 0.22,
-                                                    ease: EDITORIAL_EASE,
-                                                }}
-                                                className="px-5 pb-4 text-base leading-[1.65] text-[var(--text-secondary)] will-change-transform md:text-[17px]"
-                                            >
-                                                {faq.answer}
-                                            </motion.div>
-                                        ) : null}
-                                    </AnimatePresence>
-                                </div>
-                            );
-                        })}
-                    </div>
                 </div>
 
-                {/* Right Column (5 cols): Glass Location Card with Leaflet Map */}
+                {/* Right Column (5 cols): Location Card with Leaflet Map */}
                 <div className="relative lg:col-span-5">
-                    <div className="relative rounded-2xl border border-white/[0.14] bg-white/[0.06] p-2.5 backdrop-blur-md">
+                    <div className="relative rounded-2xl border border-white/[0.14] bg-white/[0.06] p-2.5">
                         <div className="relative isolate z-0 aspect-[4/3] w-full overflow-hidden rounded-xl">
                             <LocationMap />
 
@@ -229,7 +94,7 @@ export function Visit() {
                                             : { scale: 0.96 }
                                     }
                                     onClick={handleCopyAddress}
-                                    className="pointer-events-auto inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-white/25 bg-black/50 px-4 py-2 text-[13px] font-medium text-white backdrop-blur-md transition-opacity duration-150 hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                                    className="pointer-events-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/25 bg-black/50 px-4 py-2 text-[13px] font-medium text-white transition-opacity duration-150 hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                                 >
                                     {copied ? (
                                         <>
@@ -301,7 +166,7 @@ export function Visit() {
                         target="_blank"
                         rel="noopener noreferrer"
                         whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-                        className="group inline-flex min-h-[44px] w-full items-center justify-between rounded-full border border-white/25 bg-white/[0.06] px-6 py-3 text-[14px] font-semibold text-[var(--sec-visit-text)] backdrop-blur-sm transition-colors duration-150 hover:bg-white/[0.12] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+                        className="group inline-flex min-h-[44px] w-full items-center justify-between rounded-full border border-white/25 bg-white/[0.06] px-6 py-3 text-[14px] font-semibold text-[var(--sec-visit-text)] transition-colors duration-150 hover:bg-white/[0.12] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
                     >
                         <span className="inline-flex items-center gap-2">
                             <MapPin className="h-4 w-4" aria-hidden="true" />

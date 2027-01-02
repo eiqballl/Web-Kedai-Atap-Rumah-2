@@ -44,7 +44,7 @@ export function MobileBar() {
                 <div className="flex items-center justify-center">
                     <ThemeToggle
                         compact
-                        className="w-full border-transparent bg-transparent px-0 text-[var(--sec-menu-text)] backdrop-blur-none"
+                        className="w-full border-transparent bg-transparent px-0 text-[var(--sec-menu-text)]"
                     />
                 </div>
 

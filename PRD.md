@@ -72,6 +72,13 @@ Urutan mengikuti kebutuhan pengunjung:
 * Nama menu, harga, jam buka, alamat, dan nomor WhatsApp harus dari pemilik. Data contoh diberi label jelas.
 * Jangan menulis klaim yang belum terverifikasi (misalnya "rooftop" atau "biji kopi lokal").
 
+### Data contoh yang perlu diganti
+* **Nomor WhatsApp:** `6281200000000` di `src/data/info.ts` (dipakai pada tautan reservasi dan footer).
+* **Link Maps:** `https://maps.google.com/?q=Samarinda+Ulu+Kalimantan+Timur` beserta koordinat contoh `(-0.4785, 117.1365)` di `src/data/info.ts`.
+* **Alamat:** `Jl. Kedondong Dalam No. 18, Samarinda Ulu (Data contoh)` di `src/data/info.ts`.
+* **Foto:** seluruh URL foto contoh Unsplash di `src/data/info.ts` (Hero dan Ambience), `src/data/gallery.ts` (galeri), dan `src/data/menu.ts` (menu).
+* **Jadwal buka:** `08:00` sampai `23:00` untuk Senin sampai Minggu di `src/data/info.ts` juga masih data contoh.
+
 ## 8. Tech Stack
 * Next.js (App Router, TypeScript), Tailwind CSS
 * Framer Motion (`useScroll`, `useTransform`, `layoutId`, `AnimatePresence`, `useReducedMotion`)

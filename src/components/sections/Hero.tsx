@@ -97,7 +97,7 @@ export function Hero() {
                         {openingStatus ? (
                             <span
                                 aria-live="polite"
-                                className="inline-flex items-center gap-2 rounded-full border border-[var(--sec-hero-text)]/25 bg-[#1C1613]/60 px-3.5 py-1 text-[12px] font-medium tracking-[0.04em] text-[var(--sec-hero-text)] backdrop-blur-sm md:text-[13px]"
+                                className="inline-flex items-center gap-2 rounded-full border border-[var(--sec-hero-text)]/25 bg-[#1C1613]/60 px-3.5 py-1 text-[12px] font-medium tracking-[0.04em] text-[var(--sec-hero-text)] md:text-[13px]"
                             >
                                 <span
                                     aria-hidden="true"
@@ -113,8 +113,8 @@ export function Hero() {
                     </div>
 
                     <p className="max-w-[46ch] text-base leading-[1.65] text-[var(--sec-hero-text)]/90 md:text-[18px]">
-                        Satu kedai di Samarinda dengan dua suasana: terang di siang hari,
-                        hangat saat malam tiba.
+                        Satu kedai, dua suasana. Lihat menu, jam buka, dan lokasi Kedai
+                        Atap Rumah 2 di Samarinda.
                     </p>
                 </div>
 
@@ -136,7 +136,7 @@ export function Hero() {
                         target="_blank"
                         rel="noopener noreferrer"
                         whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-                        className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-[var(--sec-hero-text)]/40 bg-[#1C1613]/55 px-5 py-3 text-[14px] font-semibold text-[var(--sec-hero-text)] backdrop-blur-sm transition-colors duration-150 hover:bg-[#1C1613]/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+                        className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-[var(--sec-hero-text)]/40 bg-[#1C1613]/55 px-5 py-3 text-[14px] font-semibold text-[var(--sec-hero-text)] transition-colors duration-150 hover:bg-[#1C1613]/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
                     >
                         <MapPin className="h-4 w-4" aria-hidden="true" />
                         <span>Petunjuk arah</span>

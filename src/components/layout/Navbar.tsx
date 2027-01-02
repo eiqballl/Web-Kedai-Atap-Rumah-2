@@ -83,7 +83,7 @@ export function Navbar() {
                                 <li key={link.href}>
                                     <a
                                         href={link.href}
-                                        className="inline-flex min-h-[44px] items-center text-[13px] font-medium uppercase tracking-[0.1em] text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current md:text-[14px]"
+                                        className="inline-flex min-h-[44px] items-center text-[13px] font-medium uppercase tracking-[0.1em] text-[var(--sec-hero-text)] underline-offset-4 transition-opacity duration-150 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current md:text-[14px]"
                                     >
                                         {link.label}
                                     </a>

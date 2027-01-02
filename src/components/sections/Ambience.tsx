@@ -8,21 +8,11 @@ import { CAFE_INFO } from "@/data/info";
 import { INDICATOR_TRANSITION } from "@/lib/motion";
 import { getOpeningStatusWita } from "@/lib/time";
 
-interface SpecItem {
-    label: string;
-    value: string;
-}
-
-const EDITORIAL_SPECS: readonly SpecItem[] = [
-    { label: "BIJI", value: "Lokal pilihan, sangrai harian" },
-    { label: "RUANG", value: "Indoor lega & teras terbuka" },
-    { label: "AREA", value: "Samarinda Ulu, tiap hari" },
-] as const;
-
 export function Ambience() {
     const { theme } = useTheme();
     const shouldReduceMotion = useReducedMotion();
     const status = useMemo(() => getOpeningStatusWita(CAFE_INFO.schedule), []);
+    const weekdayHours = CAFE_INFO.schedule[0];
 
     // Track local face override paired with the global theme that was active when clicked
     const [faceOverride, setFaceOverride] = useState<{
@@ -41,68 +31,33 @@ export function Ambience() {
 
     const photoCaption =
         activeFace === "day"
-            ? "Pagi hingga sore — meja terang dekat jendela untuk fokus & nugas."
-            : "Senja hingga malam — lampu teras hangat untuk obrolan santai.";
+            ? "Contoh suasana siang hari di kedai."
+            : "Contoh suasana malam hari di kedai.";
 
     return (
         <section
             id="suasana"
             className="section-block relative z-0 flex min-h-[92svh] w-full items-center overflow-hidden bg-[var(--sec-ambience-bg)] px-4 py-16 text-[var(--sec-ambience-text)] md:px-10 md:py-20"
         >
-            {/* Subtle Matte Paper Grain */}
-            <svg
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-[0.03]"
-            >
-                <filter id="ambience-grain">
-                    <feTurbulence
-                        type="fractalNoise"
-                        baseFrequency="0.8"
-                        numOctaves="3"
-                        stitchTiles="stitch"
-                    />
-                </filter>
-                <rect width="100%" height="100%" filter="url(#ambience-grain)" />
-            </svg>
-
             <div className="relative z-20 mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
-                {/* Left Column (5 cols): Editorial Cup Anchor + Time Rhythm Index */}
-                <div className="relative flex flex-col justify-between lg:col-span-5">
-                    {/* Faint Editorial Typography & 1px Ring Behind CupStage */}
-                    <div
-                        aria-hidden="true"
-                        className="pointer-events-none relative flex min-h-[220px] flex-1 items-center justify-center select-none lg:min-h-[280px]"
-                    >
-                        <span className="font-display text-[clamp(5.5rem,12vw,10rem)] leading-none font-bold tracking-[-0.04em] text-white/[0.04]">
-                            01
-                        </span>
-                        <div className="absolute h-56 w-56 rounded-full border border-white/[0.10] md:h-72 md:w-72" />
-                    </div>
-
-                    {/* Compact Editorial Time Index */}
+                {/* Left Column (5 cols): Editorial Cup Anchor + Operating Hours */}
+                <div className="relative flex flex-col justify-end lg:col-span-5">
+                    {/* Compact Operating Hours */}
                     <div className="border-t border-white/15 pt-4">
-                        <dl className="space-y-2.5 text-[14px] md:text-[15px]">
+                        <dl className="space-y-1.5 text-[14px] md:text-[15px]">
                             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
                                 <dt className="font-semibold tabular-nums text-[var(--sec-ambience-accent)]">
-                                    08:00 – 16:00
+                                    {weekdayHours?.open} – {weekdayHours?.close}
                                 </dt>
                                 <dd className="text-[var(--text-secondary)]">
-                                    Cahaya alami &amp; seduhan pagi
-                                </dd>
-                            </div>
-                            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                                <dt className="font-semibold tabular-nums text-[var(--sec-ambience-accent)]">
-                                    17:00 – 23:00
-                                </dt>
-                                <dd className="text-[var(--text-secondary)]">
-                                    Temaram teras &amp; obrolan malam
+                                    Jam buka WITA (Data Contoh)
                                 </dd>
                             </div>
                         </dl>
                     </div>
                 </div>
 
-                {/* Right Column (7 cols): Headline + Interactive "Dua Wajah" Photo Stage + 3-Col Specs */}
+                {/* Right Column (7 cols): Headline + Interactive "Dua Wajah" Photo Stage + Area Note */}
                 <div className="flex flex-col justify-between lg:col-span-7">
                     <div>
                         <div className="type-eyebrow inline-flex items-center gap-2 text-[var(--text-eyebrow)] tabular-nums">
@@ -123,8 +78,8 @@ export function Ambience() {
                         </h2>
 
                         <p className="mt-2.5 max-w-[48ch] text-[15px] leading-[1.55] text-[var(--text-secondary)] md:text-base">
-                            Pencahayaan alami yang lega di siang hari berganti temaram
-                            lampu teras saat senja turun di Samarinda.
+                            Bandingkan foto contoh suasana kedai saat siang dan malam
+                            lewat pilihan di bawah.
                         </p>
                     </div>
 
@@ -137,9 +92,9 @@ export function Ambience() {
 
                             {/* Segmented Toggle SIANG / MALAM with layoutId */}
                             <div
-                                role="tablist"
+                                role="group"
                                 aria-label="Pilih suasana foto Siang atau Malam"
-                                className="flex items-center gap-5"
+                                className="flex items-center gap-3"
                             >
                                 {(["day", "night"] as const).map((mode) => {
                                     const isActive = activeFace === mode;
@@ -148,10 +103,9 @@ export function Ambience() {
                                         <button
                                             key={mode}
                                             type="button"
-                                            role="tab"
-                                            aria-selected={isActive}
+                                            aria-pressed={isActive}
                                             onClick={() => handleSelectFace(mode)}
-                                            className={`relative min-h-[36px] px-1 py-1 text-[13px] font-semibold tracking-[0.1em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sec-ambience-accent)] md:text-[14px] ${
+                                            className={`relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1 py-1 text-[13px] font-semibold tracking-[0.1em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sec-ambience-accent)] md:text-[14px] ${
                                                 isActive
                                                     ? "text-[var(--sec-ambience-text)]"
                                                     : "text-[var(--text-eyebrow)] hover:text-[var(--sec-ambience-text)]"
@@ -191,18 +145,14 @@ export function Ambience() {
                         </p>
                     </div>
 
-                    {/* 3-Column Minimalist Hairline Specs */}
-                    <div className="mt-5 grid grid-cols-1 gap-4 border-t border-white/15 pt-4 sm:grid-cols-3 sm:gap-6">
-                        {EDITORIAL_SPECS.map((spec) => (
-                            <div key={spec.label}>
-                                <p className="type-eyebrow text-[var(--sec-ambience-accent)]">
-                                    {spec.label}
-                                </p>
-                                <p className="mt-1 text-[14px] leading-snug text-[var(--text-secondary)] md:text-[15px]">
-                                    {spec.value}
-                                </p>
-                            </div>
-                        ))}
+                    {/* Minimalist Hairline Area Note */}
+                    <div className="mt-5 border-t border-white/15 pt-4">
+                        <p className="type-eyebrow text-[var(--sec-ambience-accent)]">
+                            AREA
+                        </p>
+                        <p className="mt-1 text-[14px] leading-snug text-[var(--text-secondary)] md:text-[15px]">
+                            Samarinda Ulu, tiap hari
+                        </p>
                     </div>
                 </div>
             </div>

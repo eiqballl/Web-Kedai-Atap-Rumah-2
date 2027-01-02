@@ -136,25 +136,6 @@ export function OrbitalDishShowcase({
                 isDesktop ? "min-h-[520px] w-full" : "w-full overflow-hidden py-4"
             }`}
         >
-            {/* Faint Editorial Watermark Behind Dishes */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-10 z-0 flex items-center justify-center overflow-hidden select-none"
-            >
-                <AnimatePresence mode="wait">
-                    <motion.span
-                        key={activeItem.id}
-                        initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
-                        animate={{ opacity: 0.06, y: 0 }}
-                        exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
-                        transition={{ duration: 0.4, ease: EDITORIAL_EASE }}
-                        className="whitespace-nowrap font-display text-[clamp(3.2rem,8vw,6.5rem)] leading-none font-bold tracking-[-0.04em] uppercase"
-                    >
-                        {activeItem.category}
-                    </motion.span>
-                </AnimatePresence>
-            </div>
-
             {/* Orbital Arc Stage + 1px Orbit Guide */}
             <div
                 className={`relative z-10 flex items-center justify-center ${

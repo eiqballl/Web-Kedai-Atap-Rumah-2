@@ -31,7 +31,7 @@ export function LocationMap() {
 
         const customIcon = L.divIcon({
             className: "kedai-pin-wrapper",
-            html: '<div class="kedai-pin"><span class="kedai-pin-pulse"></span><span class="kedai-pin-core"></span></div>',
+            html: '<div class="kedai-pin"><span class="kedai-pin-core"></span></div>',
             iconSize: [28, 28],
             iconAnchor: [14, 14],
             popupAnchor: [0, -14],

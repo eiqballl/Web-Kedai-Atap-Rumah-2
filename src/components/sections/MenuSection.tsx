@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import { MENU_CATEGORIES, MENU_ITEMS } from "@/data/menu";
 import { MenuModal } from "@/components/ui/MenuModal";
 import { OrbitalDishShowcase } from "@/components/ui/OrbitalDishShowcase";
@@ -86,32 +85,19 @@ export function MenuSection() {
                 id="menu"
                 className="section-block relative z-0 min-h-[90svh] w-full overflow-x-clip bg-[var(--sec-menu-bg)] px-4 py-24 text-[var(--sec-menu-text)] md:px-10 md:py-32"
             >
-                {/* Organic Curved Blob Accent */}
-                <svg
-                    aria-hidden="true"
-                    viewBox="0 0 600 600"
-                    fill="none"
-                    className="pointer-events-none absolute -top-24 -right-24 z-0 h-[440px] w-[440px] text-[var(--sec-menu-accent)] opacity-[0.07] md:h-[620px] md:w-[620px]"
-                >
-                    <path
-                        d="M447.5,317.5Q416,385,356,423Q296,461,218.5,451Q141,441,98,376.5Q55,312,67.5,233.5Q80,155,146,104.5Q212,54,295,62Q378,70,428.5,137Q479,204,447.5,317.5Z"
-                        fill="currentColor"
-                    />
-                </svg>
-
                 <div className="relative z-20 mx-auto flex max-w-7xl flex-col gap-12 lg:flex-row lg:items-start">
                     {/* Left Column: Heading, Filter Tabs, Mobile Showcase, and Thin Editorial Menu Rows */}
                     <div className="relative z-20 w-full lg:w-[50%] lg:pr-8">
-                        <p className="type-eyebrow text-[var(--text-eyebrow)]">
-                            Bar &amp; Dapur · Data Contoh
-                        </p>
-                        <h2 className="type-h2 mt-4">
+                        <h2 className="type-h2">
                             Daftar menu.
                         </h2>
+                        <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-secondary)] md:text-[14px]">
+                            Data contoh: nama, harga, dan foto menu menunggu konfirmasi pemilik.
+                        </p>
 
-                        {/* Category Filter Tabs with flex-wrap, layoutId & 44px touch target */}
+                        {/* Category Filter Buttons with flex-wrap, layoutId & 44px touch target */}
                         <div
-                            role="tablist"
+                            role="group"
                             aria-label="Filter kategori menu"
                             className="relative z-20 mt-8 flex flex-wrap gap-2.5"
                         >
@@ -121,8 +107,7 @@ export function MenuSection() {
                                     <motion.button
                                         key={category}
                                         type="button"
-                                        role="tab"
-                                        aria-selected={isActive}
+                                        aria-pressed={isActive}
                                         whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
                                         onClick={() => handleCategoryChange(category)}
                                         className={`relative z-20 inline-flex min-h-[44px] shrink-0 items-center rounded-full px-4 py-2 text-[13px] font-medium uppercase tracking-[0.08em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sec-menu-accent)] md:px-5 md:py-2.5 md:text-[14px] ${
@@ -191,7 +176,7 @@ export function MenuSection() {
                                                 onClick={(event) =>
                                                     handleSelectItem(item, event.currentTarget)
                                                 }
-                                                className={`group relative z-20 flex min-h-[56px] w-full items-baseline justify-between gap-4 py-4 text-left transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sec-menu-accent)] ${
+                                                className={`group relative z-20 flex min-h-[56px] w-full cursor-pointer items-baseline justify-between gap-4 py-4 text-left transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sec-menu-accent)] ${
                                                     isHighlighted
                                                         ? "translate-x-1.5 pl-3 opacity-100 motion-reduce:translate-x-0"
                                                         : "opacity-80 hover:translate-x-1 hover:opacity-100 motion-reduce:hover:translate-x-0"
@@ -219,16 +204,13 @@ export function MenuSection() {
                                                     </span>
                                                 </div>
 
-                                                <span className="inline-flex shrink-0 items-center gap-2 text-base font-semibold tabular-nums text-[var(--sec-menu-accent)] md:text-[18px]">
-                                                    <span>{formatRupiah(item.price)}</span>
-                                                    <ArrowRight
-                                                        aria-hidden="true"
-                                                        className={`h-3.5 w-3.5 transition-all duration-150 ${
-                                                            isHighlighted
-                                                                ? "translate-x-0 opacity-100"
-                                                                : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-70"
-                                                        } motion-reduce:transform-none`}
-                                                    />
+                                                <span className="flex shrink-0 flex-col items-end gap-1 text-right">
+                                                    <span className="text-base font-semibold tabular-nums text-[var(--sec-menu-accent)] md:text-[18px]">
+                                                        {formatRupiah(item.price)}
+                                                    </span>
+                                                    <span className="text-[12px] font-medium text-[var(--text-secondary)] underline decoration-[var(--border-hairline)] underline-offset-4 transition-colors duration-150 group-hover:text-[var(--sec-menu-accent)] group-focus-visible:text-[var(--sec-menu-accent)] md:text-[13px]">
+                                                        Lihat detail
+                                                    </span>
                                                 </span>
                                             </motion.button>
                                         </motion.li>
