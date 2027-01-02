@@ -40,7 +40,6 @@ export function MenuSection() {
     const [activeItemId, setActiveItemId] = useState<string>(MENU_ITEMS[0]?.id ?? "");
     const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
     const [isDesktop, setIsDesktop] = useState(true);
-    const [isInteracting, setIsInteracting] = useState(false);
     const triggerRef = useRef<HTMLButtonElement | null>(null);
     const shouldReduceMotion = useReducedMotion();
 
@@ -60,28 +59,6 @@ export function MenuSection() {
     const resolvedActiveId = filteredItems.some((item) => item.id === activeItemId)
         ? activeItemId
         : (filteredItems[0]?.id ?? "");
-
-    // Slow auto-advance when user is not interacting and modal is closed
-    useEffect(() => {
-        if (
-            shouldReduceMotion ||
-            isInteracting ||
-            selectedItem !== null ||
-            filteredItems.length <= 1
-        ) {
-            return;
-        }
-
-        const timer = window.setInterval(() => {
-            setActiveItemId((prevId) => {
-                const idx = filteredItems.findIndex((item) => item.id === prevId);
-                const nextIdx = idx === -1 ? 0 : (idx + 1) % filteredItems.length;
-                return filteredItems[nextIdx]?.id ?? prevId;
-            });
-        }, 3800);
-
-        return () => window.clearInterval(timer);
-    }, [filteredItems, isInteracting, selectedItem, shouldReduceMotion]);
 
     const handleCategoryChange = (category: FilterOption) => {
         setActiveCategory(category);
@@ -175,7 +152,6 @@ export function MenuSection() {
                                 modalItemId={selectedItem?.id ?? null}
                                 enableSharedLayout={!isDesktop}
                                 onHoverOrSelect={(item) => setActiveItemId(item.id)}
-                                onInteractionChange={setIsInteracting}
                                 onOpenDetail={handleSelectItem}
                                 variant="mobile"
                             />
@@ -184,8 +160,6 @@ export function MenuSection() {
                         {/* Thin Editorial Menu Rows (1px hairline divider) */}
                         <motion.ul
                             layout
-                            onMouseEnter={() => setIsInteracting(true)}
-                            onMouseLeave={() => setIsInteracting(false)}
                             className="relative z-20 mt-6 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] lg:mt-8"
                         >
                             <AnimatePresence mode="popLayout">
@@ -272,7 +246,6 @@ export function MenuSection() {
                             modalItemId={selectedItem?.id ?? null}
                             enableSharedLayout={isDesktop}
                             onHoverOrSelect={(item) => setActiveItemId(item.id)}
-                            onInteractionChange={setIsInteracting}
                             onOpenDetail={handleSelectItem}
                             variant="desktop"
                         />

@@ -52,7 +52,7 @@ Objek gelas kopi berada di layer `fixed` (`pointer-events-none`) dengan `z-index
 | **Hero** | **Tengah** (`0%`) | `1.0` | `0°` (Tegak di depan teks *"ATAP RUMAH 2"*) | Teks raksasa di belakang, subtitle + CTA di kiri bawah |
 | **Ambience** | **Kiri** (`-26%`) | `0.86` | `-8°` (Miring halus ke kanan) | Teks editorial + 1–2 kartu foto *inset* di **kanan** |
 | **Menu** | **Kanan** (`+26%`) | `0.82` | `+7°` (Miring halus ke kiri) | Filter kategori + daftar menu tipis di **kiri** |
-| **Gallery** | **Kiri** (`-28%`) | `0.78` | `-5°` | Galeri horizontal & *marquee* tipis di **kanan/bawah** |
+| **Gallery** | **Kiri** (`-28%`) | `0.78` | `-5°` | Galeri horizontal di **kanan/bawah** |
 | **Visit / CTA** | **Tengah** (`0%`) | `0.95` | `0°` | Headline penutup, badge jam buka & tombol Maps/WA |
 
 * **Perilaku Mobile (`< 768px`):** Perkecil skala objek (`0.55–0.65`), kurangi pergeseran horizontal ke tengah-atas atau belakang *section* dengan opasitas sedikit diturunkan agar tidak menutupi teks menu dan tetap nyaman dibaca di layar `375px`.
@@ -61,7 +61,7 @@ Objek gelas kopi berada di layer `fixed` (`pointer-events-none`) dengan `z-index
 * **Navbar (`Navbar.tsx`):** Transparan penuh di atas Hero tanpa kotak background tebal; berisi logo teks tipis, link navigasi ringkas, dan `ThemeToggle.tsx`.
 * **Menu (`MenuSection.tsx`):** Gunakan format **baris editorial tipis** (dipisah garis halus bawah `1px`, bukan kotak kartu tebal berjejer). Tampilkan hanya nama menu, 3–4 kata *flavor notes*, dan harga sejajar (`tabular-nums`). Tab filter aktif memakai indikator `layoutId`.
 * **Ambience (`Ambience.tsx`):** Maksimal 1–2 foto *inset* dengan `ThemeCrossfadeImage.tsx` (`rounded-2xl`, rasio kontras tinggi) dan teks super singkat.
-* **Gallery (`Gallery.tsx`):** Deretan foto bergerak menyamping mulus saat di-*scroll* tanpa mengunci *scroll* vertikal di *mobile* + satu *marquee* tipis.
+* **Gallery (`Gallery.tsx`):** Deretan foto yang digeser sendiri oleh pengunjung secara horizontal tanpa mengunci *scroll* vertikal di *desktop* maupun *mobile*, tanpa *marquee* berjalan otomatis.
 * **Visit & Footer:** Headline besar singkat (*"Mampir hari ini."*), badge jam operasional Samarinda, dan tombol CTA Maps/WhatsApp bergaya *pill* tegas.
 
 ## 6. Aturan Gerak & Performa

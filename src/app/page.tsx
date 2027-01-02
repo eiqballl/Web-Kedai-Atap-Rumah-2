@@ -7,7 +7,6 @@ import { Hero } from "@/components/sections/Hero";
 import { MenuSection } from "@/components/sections/MenuSection";
 import { Visit } from "@/components/sections/Visit";
 import { CupStage } from "@/components/ui/CupStage";
-import { MarqueeStrip } from "@/components/ui/MarqueeStrip";
 
 export default function HomePage() {
     return (
@@ -17,7 +16,6 @@ export default function HomePage() {
             <main className="relative">
                 <Hero />
                 <Ambience />
-                <MarqueeStrip />
                 <MenuSection />
                 <Gallery />
                 <Visit />

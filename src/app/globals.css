@@ -158,15 +158,6 @@ body {
         0 12px 32px color-mix(in srgb, var(--sec-hero-bg) 45%, transparent);
 }
 
-@keyframes marquee {
-    from {
-        transform: translate3d(0, 0, 0);
-    }
-    to {
-        transform: translate3d(-100%, 0, 0);
-    }
-}
-
 ::view-transition-old(root),
 ::view-transition-new(root) {
     animation: none;
