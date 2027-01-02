@@ -69,3 +69,4 @@ Objek gelas kopi berada di layer `fixed` (`pointer-events-none`) dengan `z-index
 * **Easing Standar:** `[0.22, 1, 0.36, 1]` (*smooth editorial ease-out*).
 * **Transisi Day ↔ Night:** `0.6s` untuk warna blok & teks; `0.65s` *crossfade* `opacity` + `scale` (`1.03 ↔ 1`) pada `ThemeCrossfadeImage.tsx`.
 * **Aksesibilitas:** Wajib patuh pada `<MotionConfig reducedMotion="user">`.
+* **Performa 3D (`CupStage.tsx`):** Hentikan `requestAnimationFrame` saat cangkir keluar dari viewport (`IntersectionObserver`) atau tab tersembunyi (`visibilitychange`), lalu lanjutkan saat terlihat kembali. Saat unmount, dispose seluruh geometri, material, texture, environment map, dan renderer.

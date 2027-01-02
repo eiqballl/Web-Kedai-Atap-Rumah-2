@@ -241,7 +241,9 @@ export function CupStage() {
 
         const scene = new THREE.Scene();
         const pmrem = new THREE.PMREMGenerator(renderer);
-        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        const roomEnvironment = new RoomEnvironment();
+        const environmentTarget = pmrem.fromScene(roomEnvironment, 0.04);
+        scene.environment = environmentTarget.texture;
         const key = new THREE.DirectionalLight("#ffffff", 1.55);
         key.position.set(-3, 5, 4);
         scene.add(key);
@@ -261,9 +263,22 @@ export function CupStage() {
         scene.add(spin);
 
         let frame = 0;
+        let isInView = true;
+        let isTabVisible = !document.hidden;
+
+        const canAnimate = () => isInView && isTabVisible;
+
+        const stopLoop = () => {
+            if (frame !== 0) {
+                cancelAnimationFrame(frame);
+                frame = 0;
+            }
+        };
 
         const draw = (time: number) => {
-            frame = requestAnimationFrame(draw);
+            frame = 0;
+            if (!canAnimate()) return;
+
             const night = document.documentElement.dataset.theme === "night";
             key.color.set(night ? "#ffbf70" : "#ffffff");
             rim.color.set(night ? "#ffbf70" : "#fff3df");
@@ -285,14 +300,79 @@ export function CupStage() {
             }
 
             renderer.render(scene, camera);
+            frame = requestAnimationFrame(draw);
         };
-        frame = requestAnimationFrame(draw);
+
+        const startLoop = () => {
+            if (frame === 0 && canAnimate()) {
+                frame = requestAnimationFrame(draw);
+            }
+        };
+
+        const intersectionObserver = new IntersectionObserver(
+            (entries) => {
+                const entry = entries[entries.length - 1];
+                if (!entry) return;
+                isInView = entry.isIntersecting;
+                if (isInView) {
+                    startLoop();
+                } else {
+                    stopLoop();
+                }
+            },
+            { threshold: 0.01 }
+        );
+        intersectionObserver.observe(renderer.domElement);
+
+        const handleVisibilityChange = () => {
+            isTabVisible = !document.hidden;
+            if (isTabVisible) {
+                startLoop();
+            } else {
+                stopLoop();
+            }
+        };
+        document.addEventListener("visibilitychange", handleVisibilityChange);
+
+        startLoop();
 
         return () => {
-            cancelAnimationFrame(frame);
-            scene.traverse((o) => {
-                if (o instanceof THREE.Mesh) o.geometry.dispose();
+            stopLoop();
+            intersectionObserver.disconnect();
+            document.removeEventListener(
+                "visibilitychange",
+                handleVisibilityChange
+            );
+
+            const disposedMaterials = new Set<THREE.Material>();
+            const disposedTextures = new Set<THREE.Texture>();
+            scene.traverse((object) => {
+                if (!(object instanceof THREE.Mesh)) return;
+                object.geometry.dispose();
+                const materials = Array.isArray(object.material)
+                    ? object.material
+                    : [object.material];
+                for (const material of materials) {
+                    if (disposedMaterials.has(material)) continue;
+                    disposedMaterials.add(material);
+                    for (const value of Object.values(material)) {
+                        if (
+                            value instanceof THREE.Texture &&
+                            !disposedTextures.has(value)
+                        ) {
+                            disposedTextures.add(value);
+                            value.dispose();
+                        }
+                    }
+                    material.dispose();
+                }
             });
+
+            scene.environment = null;
+            // Disposes the generated environment map texture and its render target.
+            environmentTarget.dispose();
+            roomEnvironment.dispose();
+            pmrem.dispose();
             renderer.dispose();
             renderer.domElement.remove();
         };

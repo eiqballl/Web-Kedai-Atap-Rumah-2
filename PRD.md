@@ -75,6 +75,6 @@ Urutan mengikuti kebutuhan pengunjung:
 ## 8. Tech Stack
 * Next.js (App Router, TypeScript), Tailwind CSS
 * Framer Motion (`useScroll`, `useTransform`, `layoutId`, `AnimatePresence`, `useReducedMotion`)
-* 3D: *image sequence* di Canvas (disarankan) atau React Three Fiber *low-poly*, dimuat setelah konten utama
+* 3D: *image sequence* di Canvas (disarankan) atau React Three Fiber *low-poly*, dimuat setelah konten utama; animasi `requestAnimationFrame` dijeda saat objek di luar layar/tab tersembunyi dan seluruh resource GPU di-dispose saat unmount
 * Lucide React, `next/image` (WebP/AVIF)
 * React Bits `CircularGallery` (salinan dengan lisensi MIT + Commons Clause, di `src/components/ui/CircularGallery/`)
