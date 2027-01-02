@@ -58,10 +58,10 @@ Objek gelas kopi berada di layer `fixed` (`pointer-events-none`) dengan `z-index
 * **Perilaku Mobile (`< 768px`):** Perkecil skala objek (`0.55–0.65`), kurangi pergeseran horizontal ke tengah-atas atau belakang *section* dengan opasitas sedikit diturunkan agar tidak menutupi teks menu dan tetap nyaman dibaca di layar `375px`.
 
 ## 5. Aturan Komponen Anti-Generik
-* **Navbar (`Navbar.tsx`):** Transparan penuh di atas Hero tanpa kotak background tebal; berisi logo teks tipis, link navigasi ringkas, dan `ThemeToggle.tsx`.
+* **Navbar (`Navbar.tsx`):** Transparan penuh di atas Hero tanpa kotak background tebal; berisi logo teks tipis, link navigasi ringkas, dan `ThemeToggle.tsx`. Sembunyi saat scroll turun dan muncul saat scroll naik (tanpa tombol perantara); tetap di DOM dan muncul kembali saat menerima fokus keyboard.
 * **Menu (`MenuSection.tsx`):** Gunakan format **baris editorial tipis** (dipisah garis halus bawah `1px`, bukan kotak kartu tebal berjejer). Tampilkan hanya nama menu, 3–4 kata *flavor notes*, dan harga sejajar (`tabular-nums`). Tab filter aktif memakai indikator `layoutId`.
 * **Ambience (`Ambience.tsx`):** Maksimal 1–2 foto *inset* dengan `ThemeCrossfadeImage.tsx` (`rounded-2xl`, rasio kontras tinggi) dan teks super singkat.
-* **Gallery (`Gallery.tsx`):** Deretan foto yang digeser sendiri oleh pengunjung secara horizontal tanpa mengunci *scroll* vertikal di *desktop* maupun *mobile*, tanpa *marquee* berjalan otomatis.
+* **Gallery (`Gallery.tsx`):** Galeri melingkar interaktif `CircularGallery` (React Bits, lisensi MIT + Commons Clause) yang dimuat dinamis `ssr: false` dengan `autoScroll={0}` dan foto mengikuti tema siang/malam. Roda mouse hanya mengonsumsi gestur horizontal agar *scroll* vertikal halaman tetap bebas; di ponsel gestur vertikal diteruskan ke halaman. Fallback berupa galeri *scroll-snap* horizontal dengan keterangan selalu terlihat saat WebGL gagal atau `prefers-reduced-motion` aktif.
 * **Visit & Footer:** Headline besar singkat (*"Mampir hari ini."*), badge jam operasional Samarinda, dan tombol CTA Maps/WhatsApp bergaya *pill* tegas.
 
 ## 6. Aturan Gerak & Performa

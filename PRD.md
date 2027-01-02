@@ -41,7 +41,7 @@ Urutan mengikuti kebutuhan pengunjung:
 ## 5. Ruang Lingkup V1
 
 ### Termasuk
-* **Navigasi:** tautan ke Menu, Suasana, Kunjungi. Di ponsel ada bar bawah tetap: Menu, Arah, WhatsApp.
+* **Navigasi:** tautan ke Menu, Suasana, Kunjungi. Navbar tersembunyi saat scroll turun dan muncul saat scroll naik; tetap dapat difokuskan dengan keyboard. Di ponsel ada bar bawah tetap: Menu, Arah, WhatsApp.
 * **Tema Siang/Malam:**
   * Kunjungan pertama mengikuti waktu Samarinda (WITA): malam pukul 18.00–05.59.
   * Pilihan manual disimpan dan selalu menang atas waktu otomatis.
@@ -50,7 +50,7 @@ Urutan mengikuti kebutuhan pengunjung:
 * **Menu:** pindah cepat antar-kategori (*Coffee, Non-Coffee, Heavy Meals, Snacks*) dengan indikator aktif `layoutId`. Semua item tetap ada di halaman.
 * **Detail menu:** modal hanya berisi info tambahan (deskripsi, pilihan panas/dingin, alergen). Bisa ditutup dengan tombol, `Esc`, ketuk latar, dan tombol *back*.
 * **Objek 3D:** satu cangkir, hanya di transisi *Hero* → *Menu*, berhenti sebelum daftar menu agar tidak menutupi teks.
-* **Galeri:** geser horizontal dengan *scroll-snap*; *scroll* vertikal tidak dibajak.
+* **Galeri:** galeri melingkar interaktif (React Bits `CircularGallery`, dimuat dinamis `ssr: false`, `autoScroll={0}`) dengan foto mengikuti tema siang/malam. Roda mouse hanya menangani gestur horizontal sehingga *scroll* vertikal tidak dibajak; di ponsel geser vertikal tetap berjalan. Jika WebGL gagal atau `prefers-reduced-motion` aktif, tampilkan galeri *scroll-snap* horizontal biasa dengan keterangan yang selalu terlihat.
 * **Reservasi:** tautan WhatsApp dengan pesan terisi ("Halo, saya mau reservasi untuk … orang pada …") dan tautan Google Maps.
 
 ### Tidak Termasuk
@@ -77,3 +77,4 @@ Urutan mengikuti kebutuhan pengunjung:
 * Framer Motion (`useScroll`, `useTransform`, `layoutId`, `AnimatePresence`, `useReducedMotion`)
 * 3D: *image sequence* di Canvas (disarankan) atau React Three Fiber *low-poly*, dimuat setelah konten utama
 * Lucide React, `next/image` (WebP/AVIF)
+* React Bits `CircularGallery` (salinan dengan lisensi MIT + Commons Clause, di `src/components/ui/CircularGallery/`)
